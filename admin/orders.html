@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Orders — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+<div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('orders.html') + `
+<div class="admin-filters" role="search" aria-label="Filter and search orders">
+  <input class="admin-search" type="search" id="orderSearch" placeholder="Search order ID, customer…" aria-label="Search orders" oninput="filterOrders()">
+  <select class="form-select" id="statusFilter" style="min-width:150px;min-height:40px" onchange="filterOrders()" aria-label="Filter by status">
+    <option value="">All Statuses</option>
+    <option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Returned</option>
+  </select>
+  <select class="form-select" id="typeFilter" style="min-width:140px;min-height:40px" onchange="filterOrders()" aria-label="Filter by delivery type">
+    <option value="">All Types</option>
+    <option>Same Day</option><option>Next Day</option><option>Standard</option><option>International</option>
+  </select>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr">
+    <h2 class="admin-table-title">All Orders <span id="orderCount" style="font-size:13px;color:var(--txl);font-weight:600"></span></h2>
+    <button class="btn-p" style="padding:8px 16px;font-size:12px;border-radius:8px" onclick="adminToast('Exporting orders…')" aria-label="Export orders to CSV">📥 Export CSV</button>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Orders list">
+    <thead><tr>
+      <th scope="col">Order ID</th><th scope="col">Date</th><th scope="col">Customer</th>
+      <th scope="col">Product</th><th scope="col">Amount</th><th scope="col">Type</th>
+      <th scope="col">Status</th><th scope="col">Actions</th>
+    </tr></thead>
+    <tbody id="ordersBody"></tbody>
+  </table>
+  </div>
+</div>
+` + adminShellClose();
+
+const ALL_ORDERS=[
+  {id:'#BK2401',date:'Aug 5',cust:'Priya Sharma',prod:'Royal Zardozi Rakhi',amt:'₹349',type:'Same Day',status:'Delivered'},
+  {id:'#BK2402',date:'Aug 7',cust:'Anjali Mehta',prod:'Festival Grand Hamper',amt:'₹999',type:'Same Day',status:'Shipped'},
+  {id:'#BK2403',date:'Aug 8',cust:'Kavita Joshi',prod:'Sterling Silver Rakhi ×2',amt:'₹1798',type:'Next Day',status:'Processing'},
+  {id:'#BK2404',date:'Aug 8',cust:'Sunita Patel',prod:'Chota Bheem Rakhi',amt:'₹129',type:'Standard',status:'Pending'},
+  {id:'#BK2405',date:'Aug 7',cust:'Meena Roy',prod:'Rakhi + Kaju Katli',amt:'₹599',type:'Same Day',status:'Delivered'},
+  {id:'#BK2406',date:'Aug 6',cust:'Divya Sharma',prod:'Peacock Meenakari Rakhi',amt:'₹449',type:'Next Day',status:'Delivered'},
+  {id:'#BK2407',date:'Aug 8',cust:'Ritu Kapoor',prod:'Eco Seed Rakhi',amt:'₹249',type:'Standard',status:'Pending'},
+  {id:'#BK2408',date:'Aug 7',cust:'Pooja Singh',prod:'Bhaiya-Bhabhi Combo',amt:'₹349',type:'International',status:'Shipped'},
+];
+const SCLS={Delivered:'badge-green',Shipped:'badge-blue',Processing:'badge-gold',Pending:'badge-gray',Returned:'badge-red'};
+const TCLS={'Same Day':'badge-red','Next Day':'badge-gold',Standard:'badge-gray',International:'badge-blue'};
+
+function filterOrders(){
+  const q=document.getElementById('orderSearch').value.toLowerCase();
+  const st=document.getElementById('statusFilter').value;
+  const tp=document.getElementById('typeFilter').value;
+  const filtered=ALL_ORDERS.filter(o=>
+    (!q||(o.id+o.cust+o.prod).toLowerCase().includes(q))&&
+    (!st||o.status===st)&&(!tp||o.type===tp));
+  document.getElementById('orderCount').textContent='('+filtered.length+')';
+  document.getElementById('ordersBody').innerHTML=filtered.map(o=>`
+    <tr>
+      <td><strong>${o.id}</strong></td><td>${o.date}</td><td>${o.cust}</td>
+      <td>${o.prod}</td><td><strong>${o.amt}</strong></td>
+      <td><span class="badge ${TCLS[o.type]||'badge-gray'}">${o.type}</span></td>
+      <td>
+        <select class="form-select" style="font-size:11px;padding:4px 8px;min-height:32px" onchange="updateStatus('${o.id}',this.value)" aria-label="Update status for order ${o.id}">
+          ${['Pending','Processing','Shipped','Delivered','Returned'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><div class="at-actions">
+        <button class="at-btn view" onclick="adminToast('Order ${o.id} details — feature coming soon')" aria-label="View order ${o.id}">View</button>
+        <button class="at-btn edit" onclick="adminToast('Invoice for ${o.id}')" aria-label="Print invoice for ${o.id}">Invoice</button>
+      </div></td>
+    </tr>`).join('');
+}
+function updateStatus(id,st){adminToast('Order '+id+' → '+st);}
+filterOrders();
+</script></body></html>

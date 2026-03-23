@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Cart — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;padding:24px 4%;max-width:1100px;margin:0 auto}
+.cart-items{display:flex;flex-direction:column;gap:0}
+.cart-item{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid #F0F0F0}
+.cart-item:last-child{border-bottom:none}
+.ci-emo{font-size:44px;background:var(--bgw);width:72px;height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--bd)}
+.ci-info{flex:1;min-width:0}
+.ci-nm{font-size:15px;font-weight:800;color:var(--tx);margin-bottom:3px}
+.ci-meta{font-size:12px;color:var(--txl);font-weight:600;margin-bottom:4px}
+.ci-custom{font-size:12px;color:var(--pr);font-weight:700;margin-bottom:8px}
+.ci-qty{display:flex;align-items:center;gap:10px}
+.qty-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--bd);background:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;transition:all .15s;font-family:monospace}
+.qty-btn:hover{border-color:var(--pr);color:var(--pr)}
+.qty-v{font-size:15px;font-weight:800;min-width:28px;text-align:center}
+.ci-del{background:none;border:none;cursor:pointer;font-size:18px;color:var(--txl);transition:color .2s;padding:4px;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.ci-del:hover{color:#C62828;background:#FFF0EE}
+.ci-price{font-size:18px;font-weight:900;color:var(--tx);flex-shrink:0;padding-top:4px}
+.cart-summary{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:20px;position:sticky;top:110px;height:fit-content}
+.sum-title{font-size:16px;font-weight:800;color:var(--tx);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.coupon-row{display:flex;gap:8px;margin:14px 0}
+.coup-inp{flex:1;border:1.5px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:13px;font-weight:700;outline:none;text-transform:uppercase;min-height:44px}
+.coup-inp:focus{border-color:var(--pr)}
+.coup-btn{background:var(--pr);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;min-height:44px}
+.coup-btn:hover{background:var(--prd)}
+.coup-ok{font-size:12px;font-weight:700;color:var(--green);display:none;align-items:center;gap:6px;margin-bottom:8px;background:#E6F9ED;padding:8px 12px;border-radius:8px}
+.coup-ok.show{display:flex}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--txm);margin-bottom:8px}
+.sum-row.total{font-size:17px;font-weight:900;color:var(--tx);margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.sum-row.total .sv{color:var(--pr)}
+.sum-save{font-size:12px;font-weight:700;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.secure-badge{display:flex;align-items:center;gap:8px;background:var(--bgg);border-radius:8px;padding:10px;margin-top:12px;font-size:12px;font-weight:700;color:var(--txm)}
+@media(max-width:760px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a><span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page">My Cart</span>
+  </nav>
+  <h1 class="page-title">🛒 My Cart <span id="cartHeadCount" style="font-size:18px;color:var(--txl);font-weight:600">(0 items)</span></h1>
+</div>
+
+<div id="cartMain">
+  <!-- EMPTY STATE -->
+  <div id="emptyCart" class="empty-state" style="padding:80px 20px">
+    <div class="empty-ico">🛒</div>
+    <h2 class="empty-title">Your cart is empty</h2>
+    <p class="empty-sub">Add some beautiful Rakhis and gift hampers to your cart!</p>
+    <a href="products.html" class="btn-p">Browse Rakhis →</a>
+  </div>
+
+  <!-- CART WITH ITEMS -->
+  <div id="cartFilled" style="display:none">
+    <div class="cart-layout">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <h2 style="font-size:15px;font-weight:800;color:var(--tx)">Cart Items</h2>
+          <button onclick="clearCart()" class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px" aria-label="Remove all items from cart">🗑 Clear Cart</button>
+        </div>
+        <div class="cart-items" id="cartItemsEl" role="list" aria-label="Cart items" aria-live="polite"></div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <a href="products.html" class="btn-ghost" aria-label="Continue shopping">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <aside class="cart-summary" aria-label="Order summary">
+        <h2 class="sum-title">Order Summary</h2>
+
+        <form onsubmit="applyCoupon();return false" aria-label="Apply coupon code">
+          <label for="coupIn" class="sr-only">Coupon code</label>
+          <div class="coupon-row">
+            <input class="coup-inp" id="coupIn" placeholder="COUPON CODE"
+              oninput="this.value=this.value.toUpperCase()"
+              aria-label="Enter coupon code" autocomplete="off">
+            <button type="submit" class="coup-btn" aria-label="Apply coupon">Apply</button>
+          </div>
+        </form>
+        <div class="coup-ok" id="coupOK" role="status" aria-live="polite">
+          ✅ Coupon applied! You save <span id="coupSave"></span>
+        </div>
+
+        <div role="table" aria-label="Price breakdown">
+          <div class="sum-row" role="row"><span role="cell">Subtotal</span><span role="cell" id="sumSub">₹0</span></div>
+          <div class="sum-row" role="row"><span role="cell">Delivery</span><span role="cell" id="sumDel" style="color:var(--green)">FREE</span></div>
+          <div class="sum-row" role="row"><span role="cell">Discount</span><span role="cell" id="sumDisc" style="color:var(--green)">-₹0</span></div>
+          <div class="sum-row total" role="row"><span role="cell">Total</span><span role="cell" class="sv" id="sumTot">₹0</span></div>
+        </div>
+        <div class="sum-save" id="sumSave" role="status" aria-live="polite"></div>
+
+        <a href="checkout.html" class="btn-p" style="width:100%;justify-content:center;border-radius:12px;font-size:15px;margin-top:4px" aria-label="Proceed to checkout">
+          🛒 Proceed to Checkout →
+        </a>
+
+        <div class="secure-badge" aria-label="Secure payment">
+          <span aria-hidden="true">🔒</span>
+          <span>100% Secure Payments — UPI, Cards, COD</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</main>
+<div id="footer-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+function renderCart() {
+  const cart = BK.state.cart;
+  const hc = document.getElementById('cartHeadCount');
+  const tot = BK.cartCount();
+  hc.textContent = tot === 0 ? '' : `(${tot} item${tot !== 1 ? 's' : ''})`;
+
+  if (!cart.length) {
+    document.getElementById('emptyCart').style.display = 'block';
+    document.getElementById('cartFilled').style.display = 'none';
+    return;
+  }
+  document.getElementById('emptyCart').style.display = 'none';
+  document.getElementById('cartFilled').style.display = 'block';
+
+  document.getElementById('cartItemsEl').innerHTML = cart.map(c => `
+    <div class="cart-item" role="listitem" aria-label="${c.nm}, quantity ${c.qty}, ₹${c.price * c.qty}">
+      <div class="ci-emo" aria-hidden="true">${c.emo}</div>
+      <div class="ci-info">
+        <p class="ci-nm">${c.nm}</p>
+        <p class="ci-meta">₹${c.price} each · ${c.delivery || ''}</p>
+        ${c.customName ? `<p class="ci-custom">🎀 For: ${c.customName}${c.customMsg?' · "'+c.customMsg+'"':''}</p>` : ''}
+        <div class="ci-qty" role="group" aria-label="Quantity controls for ${c.nm}">
+          <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty - 1})"
+            aria-label="Decrease quantity of ${c.nm}">−</button>
+          <span class="qty-v" aria-label="Quantity: ${c.qty}">${c.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty + 1})"
+            aria-label="Increase quantity of ${c.nm}">+</button>
+          <button class="ci-del" onclick="removeItem(${c.id})"
+            aria-label="Remove ${c.nm} from cart">🗑️</button>
+        </div>
+      </div>
+      <div class="ci-price" aria-label="Item total: ₹${c.price * c.qty}">₹${c.price * c.qty}</div>
+    </div>`).join('');
+
+  updateSummary();
+  BK.updateBadges();
+}
+
+function updateQty(id, qty) {
+  const item = BK.state.cart.find(c => c.id === id);
+  if (qty <= 0) { removeItem(id); return; }
+  if (item) { item.qty = qty; BK.saveCart(); renderCart(); bkAnnounce(`Quantity updated to ${qty}`); }
+}
+function removeItem(id) {
+  const item = BK.state.cart.find(c => c.id === id);
+  BK.removeFromCart(id); renderCart();
+  if (item) bkAnnounce(`${item.nm} removed from cart`);
+}
+function clearCart() {
+  if (!confirm('Remove all items from cart?')) return;
+  BK.state.cart = []; BK.saveCart(); renderCart();
+  bkAnnounce('Cart cleared');
+}
+
+function updateSummary() {
+  const sub = BK.cartTotal();
+  const del = sub >= 499 ? 0 : 49;
+  const disc = BK.state.couponDisc || 0;
+  const tot = sub + del - disc;
+  const saved = BK.state.cart.reduce((s,c) => s + ((c.old - c.price) * c.qty), 0) + disc;
+  document.getElementById('sumSub').textContent = '₹' + sub;
+  document.getElementById('sumDel').textContent = del === 0 ? 'FREE' : '₹' + del;
+  document.getElementById('sumDisc').textContent = '-₹' + disc;
+  document.getElementById('sumTot').textContent = '₹' + tot;
+  const ss = document.getElementById('sumSave');
+  ss.textContent = saved > 0 ? '🎉 You're saving ₹' + saved + ' on this order!' : '';
+}
+
+function applyCoupon() {
+  const code = document.getElementById('coupIn').value.trim();
+  const result = BK.applyCoupon(code);
+  if (!result.ok) { bkToast('❌ ' + result.msg, '', '❌'); return; }
+  document.getElementById('coupOK').classList.add('show');
+  document.getElementById('coupSave').textContent = '₹' + result.disc;
+  updateSummary();
+  bkToast('🎉 Coupon applied!', result.msg, '🎉');
+}
+
+renderCart();
+</script>
+</body>
+</html>

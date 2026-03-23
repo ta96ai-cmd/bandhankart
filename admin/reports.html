@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Reports — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<script src="../js/data.js"></script><script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('reports.html') + `
+<div class="stat-row" role="list" aria-label="YTD metrics">
+  <div class="stat-card" role="listitem"><span class="sc-ico" aria-hidden="true">💰</span><div class="sc-val">₹18.4L</div><div class="sc-lbl">YTD Revenue</div><div class="sc-chg up">↑ 34% vs last year</div></div>
+  <div class="stat-card" role="listitem"><span class="sc-ico" aria-hidden="true">🛒</span><div class="sc-val">2,847</div><div class="sc-lbl">Total Orders</div><div class="sc-chg up">↑ 28%</div></div>
+  <div class="stat-card" role="listitem"><span class="sc-ico" aria-hidden="true">👥</span><div class="sc-val">1,934</div><div class="sc-lbl">Customers</div><div class="sc-chg up">↑ 41%</div></div>
+  <div class="stat-card" role="listitem"><span class="sc-ico" aria-hidden="true">📊</span><div class="sc-val">₹646</div><div class="sc-lbl">Avg Order Value</div><div class="sc-chg up">↑ 5%</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+  <div class="admin-card" role="region" aria-label="Top products">
+    <h2 class="admin-card-title">🏆 Top 5 Products</h2>
+    <div id="topProds"></div>
+  </div>
+  <div class="admin-card" role="region" aria-label="Category sales breakdown">
+    <h2 class="admin-card-title">📊 Sales by Category</h2>
+    <div id="catSales"></div>
+  </div>
+</div>
+<div class="admin-card" role="region" aria-label="Monthly revenue chart">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <h2 class="admin-card-title" style="margin:0;border:none;padding:0">📈 Monthly Revenue (2025)</h2>
+    <button class="btn-p" style="padding:7px 14px;font-size:12px;border-radius:8px" onclick="adminToast('Report downloaded!')" aria-label="Download full report">📥 Download Report</button>
+  </div>
+  <div id="monthChart" style="display:flex;align-items:flex-end;gap:8px;height:160px;padding:10px 0" role="img" aria-label="Monthly revenue bar chart"></div>
+</div>` + adminShellClose();
+
+const TOP=[{nm:'Festival Grand Hamper',sales:312,rev:'₹3.12L'},{nm:'Rakhi + Kaju Katli',sales:267,rev:'₹1.6L'},{nm:'Royal Zardozi Rakhi',sales:218,rev:'₹76k'},{nm:'Personalised Photo Rakhi',sales:201,rev:'₹80k'},{nm:'Spiderman Kids Rakhi',sales:183,rev:'₹27k'}];
+document.getElementById('topProds').innerHTML=TOP.map((p,i)=>`
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:16px;font-weight:900;color:var(--pr);min-width:20px">${i+1}</span>
+      <span style="font-weight:700">${p.nm}</span>
+    </div>
+    <div style="text-align:right">
+      <div style="font-weight:800">${p.rev}</div>
+      <div style="font-size:11px;color:var(--txl)">${p.sales} orders</div>
+    </div>
+  </div>`).join('');
+
+const CATS=[{nm:'Gift Hampers',pct:32,col:'var(--pr)'},{nm:'Traditional',pct:24,col:'var(--gold)'},{nm:'Personalised',pct:18,col:'var(--green)'},{nm:'Designer',pct:14,col:'var(--blue)'},{nm:'Kids',pct:12,col:'#6A1B9A'}];
+document.getElementById('catSales').innerHTML=CATS.map(c=>`
+  <div style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px">
+      <span>${c.nm}</span><span>${c.pct}%</span>
+    </div>
+    <div class="prog-bar" role="progressbar" aria-valuenow="${c.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${c.nm}: ${c.pct}%">
+      <div style="height:100%;border-radius:4px;background:${c.col};width:${c.pct}%;transition:width .5s"></div>
+    </div>
+  </div>`).join('');
+
+const MONTHS=[['Jan',18000],['Feb',22000],['Mar',19000],['Apr',25000],['May',31000],['Jun',28000],['Jul',45000],['Aug',184000],['Sep',0],['Oct',0],['Nov',0],['Dec',0]];
+const maxV=Math.max(...MONTHS.map(m=>m[1]));
+document.getElementById('monthChart').innerHTML=MONTHS.map(([m,v])=>`
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div style="font-size:9px;font-weight:800;color:var(--pr)">${v>0?'₹'+Math.round(v/1000)+'k':''}</div>
+    <div style="flex:1;width:100%;display:flex;align-items:flex-end">
+      <div style="width:100%;background:${v===maxV?'var(--pr)':'var(--bd)'};border-radius:4px 4px 0 0;height:${v?Math.round((v/maxV)*100)+'%':'4px'};transition:height .5s;min-height:4px" role="img" aria-label="${m}: ₹${v}"></div>
+    </div>
+    <div style="font-size:9px;font-weight:800;color:var(--txl)">${m}</div>
+  </div>`).join('');
+</script></body></html>

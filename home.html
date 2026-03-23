@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BandhanKart — Buy Rakhi Online | Same Day Delivery India</title>
+<meta name="description" content="India's most loved Rakhi store. 200+ handcrafted Rakhis, same day delivery, personalisation & gift hampers.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{position:relative;overflow:hidden;height:440px;background:var(--bgw)}
+.h-slides{display:flex;height:100%;transition:transform .5s ease}
+.h-slide{flex:0 0 100%;height:100%;display:flex;align-items:center;position:relative;overflow:hidden}
+.hs1{background:linear-gradient(120deg,#FFF0E8,#FFE0C8)}
+.hs2{background:linear-gradient(120deg,#E8F0FF,#D0E4FF)}
+.hs3{background:linear-gradient(120deg,#F0FFE8,#D8F5C8)}
+.h-con{padding:0 6%;z-index:1;position:relative;max-width:520px}
+.h-tag{display:inline-block;background:var(--pr);color:#fff;font-size:11px;font-weight:800;padding:4px 14px;border-radius:50px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.h-tag.g{background:var(--green)}
+.h-title{font-family:"Playfair Display",serif;font-size:clamp(24px,4vw,46px);font-weight:800;line-height:1.1;color:var(--tx);margin-bottom:10px}
+.h-title em{color:var(--pr);font-style:normal}
+.h-sub{font-size:14px;color:var(--txm);line-height:1.6;margin-bottom:20px;max-width:380px}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap}
+.h-visual{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:160px;line-height:1;filter:drop-shadow(0 20px 50px rgba(0,0,0,.1));animation:hfloat 4s ease-in-out infinite}
+@keyframes hfloat{0%,100%{transform:translateY(-50%) rotate(-4deg)}50%{transform:translateY(calc(-50% - 14px)) rotate(4deg)}}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:none;cursor:pointer;width:44px;height:44px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.15);z-index:10;transition:all .2s}
+.sl-btn:hover{background:#fff}
+.sl-btn.prev{left:12px}.sl-btn.next{right:12px}
+.sl-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10}
+.sdot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25);border:none;cursor:pointer;transition:all .2s;min-width:8px;min-height:8px}
+.sdot.active{background:var(--pr);width:20px;border-radius:4px}
+.h-del{position:absolute;bottom:16px;right:5%;background:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px;z-index:5}
+.hd-title{font-size:11px;font-weight:800;color:var(--green);margin-bottom:2px}
+.hd-timer{font-size:18px;font-weight:900;letter-spacing:1px}
+.hd-sub{font-size:10px;color:var(--txl);font-weight:600}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.cat-card{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:16px 10px;text-align:center;cursor:pointer;transition:all .22s;text-decoration:none;display:block;color:var(--tx)}
+.cat-card:hover,.cat-card:focus-visible{border-color:var(--pr);box-shadow:0 4px 16px rgba(232,66,10,.12);transform:translateY(-2px)}
+.cc-ico{font-size:30px;margin-bottom:6px;display:block}
+.cc-nm{font-size:12px;font-weight:800;line-height:1.3}
+.cc-ct{font-size:10px;color:var(--txl);margin-top:2px}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc-or{background:linear-gradient(120deg,#FFF0E0,#FFD8B0)}
+.pc-pu{background:linear-gradient(120deg,#F0E8FF,#DDD0FF)}
+.pc-gn{background:linear-gradient(120deg,#E8FFF0,#C8F5D8)}
+.pc-pk{background:linear-gradient(120deg,#FFE8F0,#FFD0E0)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.why-card{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:22px 16px;text-align:center;transition:all .2s}
+.why-card:hover{border-color:var(--pr);transform:translateY(-2px)}
+.w-ico{font-size:34px;margin-bottom:9px;display:block}
+.w-ttl{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:4px}
+.w-sub{font-size:12px;color:var(--txl);line-height:1.5}
+.faq-item{border:1.5px solid var(--bd);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--pr)}
+.faq-q{padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--tx);transition:background .15s;min-height:48px;border:none;background:transparent;width:100%;text-align:left}
+.faq-q:hover{background:var(--bgw)}
+.faq-ico{font-size:16px;color:var(--pr);transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .3s}
+.faq-ai{padding:0 18px 14px;font-size:13px;color:var(--txm);line-height:1.7}
+.faq-item.open .faq-ans{max-height:200px}
+@media(max-width:700px){.hero{height:290px}.h-visual{display:none}.promo-grid{grid-template-columns:1fr}.h-del{display:none}}
+@media(max-width:520px){.cat-grid{grid-template-columns:repeat(4,1fr);gap:9px}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero" aria-label="Featured promotions" aria-roledescription="carousel">
+  <div class="h-slides" id="hslides" aria-live="off">
+    <div class="h-slide hs1" role="group" aria-label="Slide 1 of 3">
+      <div class="h-con">
+        <span class="h-tag">🎊 Raksha Bandhan 2025</span>
+        <h1 class="h-title">Celebrate the Bond with <em>Premium Rakhis</em></h1>
+        <p class="h-sub">200+ handcrafted designs · Same day delivery in 500+ cities</p>
+        <div class="h-btns">
+          <a href="products.html" class="btn-p">Shop Now →</a>
+          <a href="customize.html" class="btn-s">Customise ✏️</a>
+        </div>
+      </div>
+      <span class="h-visual" aria-hidden="true">🎀</span>
+    </div>
+    <div class="h-slide hs2" role="group" aria-label="Slide 2 of 3">
+      <div class="h-con">
+        <span class="h-tag g">🚀 Same Day Delivery</span>
+        <h2 class="h-title">Send Rakhi <em>Anywhere in India</em></h2>
+        <p class="h-sub">Order before 2 PM · Express delivery guaranteed · 500+ cities</p>
+        <div class="h-btns">
+          <button class="btn-p" onclick="document.getElementById('pinModal').classList.add('open')">Check Delivery →</button>
+          <a href="products.html" class="btn-s">Browse All</a>
+        </div>
+      </div>
+      <span class="h-visual" aria-hidden="true">🚀</span>
+    </div>
+    <div class="h-slide hs3" role="group" aria-label="Slide 3 of 3">
+      <div class="h-con">
+        <span class="h-tag" style="background:#6A1B9A">✨ Personalised</span>
+        <h2 class="h-title"><em>Customise</em> Your Rakhi Gift</h2>
+        <p class="h-sub">Add name, message, choose thread colour — make it uniquely yours</p>
+        <div class="h-btns">
+          <a href="customize.html" class="btn-p">Personalise Now →</a>
+          <a href="products.html?cat=combo" class="btn-s">Gift Hampers</a>
+        </div>
+      </div>
+      <span class="h-visual" aria-hidden="true">✏️</span>
+    </div>
+  </div>
+  <button class="sl-btn prev" onclick="slider.prev()" aria-label="Previous slide">‹</button>
+  <button class="sl-btn next" onclick="slider.next()" aria-label="Next slide">›</button>
+  <div class="sl-dots" id="slDots" role="tablist" aria-label="Slide navigation"></div>
+  <div class="h-del" aria-label="Same day delivery countdown">
+    <span aria-hidden="true" style="font-size:22px">⚡</span>
+    <div>
+      <div class="hd-title">Order in next</div>
+      <div class="hd-timer" id="heroTimer" aria-label="Time remaining for same day delivery">--:--:--</div>
+      <div class="hd-sub">for Same Day Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust" role="list" aria-label="Why choose BandhanKart">
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">🚚</span><div><div>Free Delivery</div><div class="ti-sub">Orders ₹499+</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">⚡</span><div><div>Same Day</div><div class="ti-sub">500+ cities</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">🎁</span><div><div>Free Gift Wrap</div><div class="ti-sub">Every order</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">✏️</span><div><div>Personalisation</div><div class="ti-sub">Name + message</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">🔒</span><div><div>Secure Payment</div><div class="ti-sub">UPI · Cards · COD</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-ico" aria-hidden="true">🌍</span><div><div>International</div><div class="ti-sub">150+ countries</div></div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="sec" id="categories" aria-label="Shop by category">
+  <div class="sec-hdr">
+    <div><p class="sec-ey">Browse by Type</p><h2 class="sec-ttl">Shop by <em>Category</em></h2></div>
+    <a href="products.html" class="see-all">View All →</a>
+  </div>
+  <div class="cat-grid" id="catGrid" role="list"></div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="cd-band" role="timer" aria-label="Countdown to Raksha Bandhan">
+  <div class="cd-txt">
+    <h2>🎊 Raksha Bandhan Countdown</h2>
+    <p>August 9, 2025 — Limited edition Rakhis!</p>
+  </div>
+  <div class="cd-timer" aria-label="Time remaining">
+    <div class="cdu"><div class="cdn" id="cdD">00</div><div class="cdl">Days</div></div><span class="cdsep" aria-hidden="true">:</span>
+    <div class="cdu"><div class="cdn" id="cdH">00</div><div class="cdl">Hours</div></div><span class="cdsep" aria-hidden="true">:</span>
+    <div class="cdu"><div class="cdn" id="cdM">00</div><div class="cdl">Mins</div></div><span class="cdsep" aria-hidden="true">:</span>
+    <div class="cdu"><div class="cdn" id="cdS">00</div><div class="cdl">Secs</div></div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="sec" style="background:var(--bgg)" aria-label="Featured Rakhis">
+  <div class="sec-hdr">
+    <div><p class="sec-ey">Best Sellers</p><h2 class="sec-ttl">Buy <em>Rakhi Online</em></h2><p class="sec-sub">Handcrafted with love — same day delivery available</p></div>
+    <a href="products.html" class="see-all">See All →</a>
+  </div>
+  <div class="prod-grid" id="featuredGrid" role="list" aria-label="Featured products"></div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="sec" aria-label="Special offers">
+  <div class="promo-grid">
+    <a href="products.html?cat=designer" class="promo-card pc-or" aria-label="Shop Designer Rakhis 2025 from ₹199">
+      <div><p class="p-tag">🔥 Trending</p><h3 class="p-ttl">Designer Rakhis 2025</h3><p class="p-sub">Handcrafted from ₹199</p><span class="btn-p">Shop Now →</span></div>
+      <span class="p-emo" aria-hidden="true">💎</span>
+    </a>
+    <a href="products.html?cat=combo" class="promo-card pc-pk" aria-label="Explore Gift Hamper Combos from ₹599">
+      <div><p class="p-tag">⭐ Popular</p><h3 class="p-ttl">Gift Hamper Combos</h3><p class="p-sub">Rakhi + Sweets from ₹599</p><span class="btn-p">Explore →</span></div>
+      <span class="p-emo" aria-hidden="true">🎁</span>
+    </a>
+    <a href="customize.html" class="promo-card pc-pu" aria-label="Personalise Your Rakhi with name and message">
+      <div><p class="p-tag">✨ New Feature</p><h3 class="p-ttl">Personalise Your Rakhi</h3><p class="p-sub">Name, message, thread colour</p><span class="btn-p">Customise →</span></div>
+      <span class="p-emo" aria-hidden="true">✏️</span>
+    </a>
+    <a href="products.html?cat=kids" class="promo-card pc-gn" aria-label="Kids Cartoon Rakhis from ₹99">
+      <div><p class="p-tag">🧸 For Little Bro</p><h3 class="p-ttl">Kids Cartoon Rakhis</h3><p class="p-sub">Marvel, Disney from ₹99</p><span class="btn-p">Buy Now →</span></div>
+      <span class="p-emo" aria-hidden="true">🧸</span>
+    </a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" style="background:var(--bgg)" aria-label="Customer reviews">
+  <div class="sec-hdr">
+    <div><p class="sec-ey">Customer Stories</p><h2 class="sec-ttl">What Families <em>Say</em></h2></div>
+    <div style="display:flex;align-items:center;gap:7px" aria-label="Overall rating: 4.8 out of 5 from 10,734 ratings">
+      <span style="font-size:24px;font-weight:900;color:var(--pr)">4.8</span>
+      <div><div style="color:var(--gold);font-size:13px" aria-hidden="true">★★★★★</div><div style="font-size:11px;color:var(--txl)">10,734 ratings</div></div>
+    </div>
+  </div>
+  <div class="rev-grid" role="list">
+    <article class="rev-card" role="listitem" aria-label="Review by Priya Sharma from Mumbai">
+      <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="rv-txt">The Rakhi arrived in the most beautiful packaging. My brother was so moved — said it was the most thoughtful gift ever!</p>
+      <div class="rv-auth"><div class="rv-av" aria-hidden="true">👩</div><div><p class="rv-nm">Priya Sharma</p><p class="rv-lc">Mumbai</p></div></div>
+      <span class="rv-ver">✅ Verified</span>
+    </article>
+    <article class="rev-card" role="listitem" aria-label="Review by Anjali Mehta from Bengaluru">
+      <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="rv-txt">Ordered the Grand Hamper — delivered same day! Packaging was premium, personalised card made bhaiya emotional.</p>
+      <div class="rv-auth"><div class="rv-av" aria-hidden="true">👩‍🦱</div><div><p class="rv-nm">Anjali Mehta</p><p class="rv-lc">Bengaluru</p></div></div>
+      <span class="rv-ver">✅ Verified</span>
+    </article>
+    <article class="rev-card" role="listitem" aria-label="Review by Kavita Joshi from Delhi NCR">
+      <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="rv-txt">Ordered from New Zealand, delivered same day in Mumbai! Amazing service. Will always order from BandhanKart!</p>
+      <div class="rv-auth"><div class="rv-av" aria-hidden="true">🧕</div><div><p class="rv-nm">Kavita Joshi</p><p class="rv-lc">Delhi NCR</p></div></div>
+      <span class="rv-ver">✅ Verified</span>
+    </article>
+    <article class="rev-card" role="listitem" aria-label="Review by Sunita Patel from Ahmedabad">
+      <div class="rv-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+      <p class="rv-txt">Customised Rakhi with brother's name was perfect. Kids loved their cartoon Rakhis too! Delivered before the date.</p>
+      <div class="rv-auth"><div class="rv-av" aria-hidden="true">👩‍🦳</div><div><p class="rv-nm">Sunita Patel</p><p class="rv-lc">Ahmedabad</p></div></div>
+      <span class="rv-ver">✅ Verified</span>
+    </article>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec" aria-label="Why choose BandhanKart">
+  <div class="sec-hdr"><div><p class="sec-ey">Why BandhanKart</p><h2 class="sec-ttl">India's <em>Most Trusted</em> Rakhi Store</h2></div></div>
+  <div class="why-grid" role="list">
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">🎨</span><h3 class="w-ttl">Handcrafted Quality</h3><p class="w-sub">Every Rakhi made by skilled artisans from Varanasi, Jaipur &amp; Rajasthan</p></div>
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">⚡</span><h3 class="w-ttl">Same Day Delivery</h3><p class="w-sub">Order before 2 PM for guaranteed same-day delivery in 500+ cities</p></div>
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">✏️</span><h3 class="w-ttl">Personalisation</h3><p class="w-sub">Custom name, message, thread colour — make every Rakhi unique</p></div>
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">🌍</span><h3 class="w-ttl">Global Delivery</h3><p class="w-sub">Deliver Rakhi to NRI brothers across 150+ countries worldwide</p></div>
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">🔒</span><h3 class="w-ttl">Secure Checkout</h3><p class="w-sub">100% safe — UPI, Cards, Net Banking, Wallets &amp; Cash on Delivery</p></div>
+    <div class="why-card" role="listitem"><span class="w-ico" aria-hidden="true">⭐</span><h3 class="w-ttl">50,000+ Happy Families</h3><p class="w-sub">Rated 4.8/5 with 10,000+ verified reviews from across India</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="background:var(--bgg)" id="faq" aria-label="Frequently asked questions">
+  <div class="sec-hdr" style="justify-content:center;text-align:center">
+    <div><p class="sec-ey">Help Center</p><h2 class="sec-ttl">Frequently Asked <em>Questions</em></h2></div>
+  </div>
+  <div style="max-width:700px;margin:0 auto" id="faqWrap"></div>
+</section>
+
+</main>
+<div id="footer-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+// Inject nav + footer
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+BK.updateBadges();
+
+// Hero slider
+const slider = bkInitSlider('hslides', 'slDots', 3);
+bkDeliveryTimer('heroTimer');
+bkStartCountdown('2025-08-09T05:39:00', {d:'cdD',h:'cdH',m:'cdM',s:'cdS'});
+
+// Categories
+document.getElementById('catGrid').innerHTML = BK_CATEGORIES.map(c =>
+  `<a class="cat-card" href="products.html?cat=${c.slug}" role="listitem" aria-label="${c.nm}: ${c.count} items">
+    <span class="cc-ico" aria-hidden="true">${c.ico}</span>
+    <span class="cc-nm">${c.nm}</span>
+    <span class="cc-ct">${c.count} items</span>
+  </a>`
+).join('');
+
+// Featured products (first 8)
+document.getElementById('featuredGrid').innerHTML = BK_PRODUCTS.slice(0,8).map(p => bkProductCard(p)).join('');
+
+// FAQs
+document.getElementById('faqWrap').innerHTML = BK_FAQS.map((f,i) =>
+  `<div class="faq-item">
+    <button class="faq-q" onclick="bkToggleFAQ(this)" aria-expanded="false" aria-controls="faq-ans-${i}">
+      <span>${f.q}</span><span class="faq-ico" aria-hidden="true">+</span>
+    </button>
+    <div class="faq-ans" id="faq-ans-${i}" role="region"><div class="faq-ai">${f.a}</div></div>
+  </div>`
+).join('');
+</script>
+</body>
+</html>

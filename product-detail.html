@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Product Detail — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pd-wrap{max-width:1100px;margin:0 auto;padding:28px 4%;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.pd-gallery{background:var(--bgw);border-radius:16px;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;height:380px;position:relative;overflow:hidden}
+.pd-emo{font-size:140px;filter:drop-shadow(0 12px 36px rgba(0,0,0,.1));transition:transform .3s}
+.pd-gallery:hover .pd-emo{transform:scale(1.06) rotate(3deg)}
+.pd-badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:900;padding:5px 12px;border-radius:6px}
+.pd-wish{position:absolute;top:14px;right:14px;background:#fff;border:1.5px solid var(--bd);width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh);transition:all .2s;font-size:20px}
+.pd-wish:hover{transform:scale(1.12);border-color:var(--pr)}
+.pd-info{padding:4px 0}
+.pd-cat{font-size:11px;font-weight:800;color:var(--pr);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.pd-title{font-family:"Playfair Display",serif;font-size:clamp(20px,3vw,30px);font-weight:800;color:var(--tx);margin-bottom:10px;line-height:1.2}
+.pd-rat{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pd-stars{color:var(--gold);font-size:15px}
+.pd-rv{font-size:13px;color:var(--txl);font-weight:600}
+.pd-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.pd-price{font-size:30px;font-weight:900;color:var(--tx)}
+.pd-old{font-size:16px;color:var(--txl);text-decoration:line-through}
+.pd-off{font-size:13px;font-weight:900;color:var(--green);background:#E6F9ED;padding:3px 8px;border-radius:4px}
+.pd-tax{font-size:11px;color:var(--txl);margin-bottom:14px}
+.pd-del{font-size:13px;font-weight:700;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.pd-label{font-size:12px;font-weight:800;color:#424242;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;margin-top:14px}
+.opt-row{display:flex;gap:8px;flex-wrap:wrap}
+.opt-btn{padding:8px 16px;border:1.5px solid var(--bd);border-radius:7px;font-size:13px;font-weight:700;color:var(--txm);cursor:pointer;transition:all .2s;background:#fff;min-height:40px}
+.opt-btn:hover{border-color:var(--pr)}
+.opt-btn.act{border-color:var(--pr);background:#FFF3EE;color:var(--pr)}
+.color-swatch{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:all .2s}
+.color-swatch.act{border-color:var(--pr);box-shadow:0 0 0 3px rgba(232,66,10,.2)}
+.pd-qty{display:flex;align-items:center;gap:12px;margin:16px 0}
+.qty-btn{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--bd);background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;transition:all .15s;font-family:monospace}
+.qty-btn:hover{border-color:var(--pr);color:var(--pr)}
+.qty-v{font-size:16px;font-weight:800;min-width:32px;text-align:center}
+.pd-btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pd-btns .btn-p{flex:1;justify-content:center;border-radius:10px;font-size:15px}
+.pd-btns .btn-s{flex:1;justify-content:center;border-radius:10px;font-size:15px}
+.pd-info-list{background:var(--bgg);border-radius:10px;padding:14px;margin-top:18px}
+.pil-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.pil-item:last-child{border-bottom:none}
+.pil-lbl{font-weight:800;color:var(--txm);min-width:80px;flex-shrink:0}
+.pil-val{color:var(--tx);font-weight:600}
+.pd-pers{background:var(--bgw);border:1.5px solid #FFD8B8;border-radius:12px;padding:16px;margin-top:16px}
+.pers-ttl{font-size:13px;font-weight:800;color:var(--pr);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rev-section{max-width:1100px;margin:0 auto;padding:0 4% 40px}
+.rev-sec-hdr{font-size:18px;font-weight:800;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.rev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+@media(max-width:760px){.pd-wrap{grid-template-columns:1fr}.pd-gallery{height:260px}.pd-emo{font-size:100px}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a>
+    <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <a href="products.html">Shop</a>
+    <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page" id="pdBreadcrumb">Product</span>
+  </nav>
+</div>
+
+<div class="pd-wrap" id="pdWrap" aria-label="Product details"></div>
+
+<section class="rev-section" id="revSection" aria-label="Customer reviews"></section>
+</main>
+<div id="footer-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+const id = parseInt(new URLSearchParams(location.search).get('id')) || 1;
+const p  = BK_PRODUCTS.find(x => x.id === id) || BK_PRODUCTS[0];
+let qty = 1, selSize = p.sizes?.[0] || '', selStyle = p.styles?.[0] || '';
+const off = Math.round(((p.old - p.price) / p.old) * 100);
+const inWL = BK.inWish(p.id);
+
+document.title = p.nm + ' — BandhanKart';
+document.getElementById('pdBreadcrumb').textContent = p.nm;
+
+document.getElementById('pdWrap').innerHTML = `
+  <div class="pd-gallery" aria-label="${p.nm} product image">
+    <span class="pd-emo" aria-hidden="true">${p.emo}</span>
+    ${p.badge ? `<span class="pd-badge ${p.badge}" aria-label="${p.badgeTxt}">${p.badgeTxt}</span>` : ''}
+    <button class="pd-wish" id="wishBtn" onclick="toggleWish()"
+      aria-label="${inWL ? 'Remove from' : 'Add to'} wishlist: ${p.nm}"
+      aria-pressed="${inWL}">${inWL ? '❤️' : '🤍'}</button>
+  </div>
+
+  <div class="pd-info">
+    <p class="pd-cat">${p.cat.toUpperCase()} RAKHI</p>
+    <h1 class="pd-title">${p.nm}</h1>
+    <div class="pd-rat" aria-label="Rating: ${p.rating} stars, ${p.reviews} reviews">
+      <span class="pd-stars" aria-hidden="true">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+      <span style="font-weight:800">${p.rating}</span>
+      <span class="pd-rv">(${p.reviews} reviews)</span>
+      <a href="#reviews" style="font-size:12px;color:var(--pr);font-weight:700">Read Reviews</a>
+    </div>
+    <div class="pd-price-row">
+      <span class="pd-price" aria-label="Price: ₹${p.price}">₹${p.price}</span>
+      <span class="pd-old" aria-label="Original price: ₹${p.old}">₹${p.old}</span>
+      <span class="pd-off" aria-label="${off}% discount">${off}% off</span>
+    </div>
+    <p class="pd-tax">Inclusive of all taxes · Free gift wrapping</p>
+    <p class="pd-del" aria-label="Delivery: ${p.delivery}">🚚 ${p.delivery}</p>
+
+    ${p.sizes.length > 1 ? `
+    <p class="pd-label" id="size-label">Size</p>
+    <div class="opt-row" role="radiogroup" aria-labelledby="size-label">
+      ${p.sizes.map(s => `<button class="opt-btn${s===selSize?' act':''}" onclick="selOpt(this,'size','${s}')"
+        role="radio" aria-checked="${s===selSize}" aria-label="Size ${s}">${s}</button>`).join('')}
+    </div>` : ''}
+
+    ${p.styles.length > 1 ? `
+    <p class="pd-label" id="style-label">Style / Colour</p>
+    <div class="opt-row" role="radiogroup" aria-labelledby="style-label">
+      ${p.styles.map(s => `<button class="opt-btn${s===selStyle?' act':''}" onclick="selOpt(this,'style','${s}')"
+        role="radio" aria-checked="${s===selStyle}" aria-label="Style ${s}">${s}</button>`).join('')}
+    </div>` : ''}
+
+    <div class="pd-pers" role="region" aria-label="Personalisation options">
+      <p class="pers-ttl">✏️ Personalise This Rakhi (Optional)</p>
+      <div class="form-group">
+        <label class="form-label" for="persName">Brother's Name</label>
+        <input class="form-input" id="persName" placeholder="Enter name e.g. Rahul" maxlength="20" style="font-size:13px">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label" for="persMsg">Personal Message</label>
+        <input class="form-input" id="persMsg" placeholder="Happy Raksha Bandhan! 🎀" maxlength="60" style="font-size:13px">
+      </div>
+    </div>
+
+    <div class="pd-qty" role="group" aria-label="Select quantity">
+      <span style="font-size:13px;font-weight:800;color:var(--txm)">QTY</span>
+      <button class="qty-btn" onclick="chQty(-1)" aria-label="Decrease quantity">−</button>
+      <span class="qty-v" id="qtyDisp" aria-label="Quantity: 1" aria-live="polite">1</span>
+      <button class="qty-btn" onclick="chQty(1)" aria-label="Increase quantity">+</button>
+    </div>
+
+    <div class="pd-btns">
+      <button class="btn-s" onclick="addToWishClick()" aria-label="Add ${p.nm} to wishlist">❤️ Wishlist</button>
+      <button class="btn-p" onclick="addToCartClick()" aria-label="Add ${p.nm} to cart">🛒 Add to Cart</button>
+    </div>
+    <a href="checkout.html" class="btn-p" onclick="addToCartClick()" style="width:100%;justify-content:center;margin-top:10px;background:var(--green);font-size:15px;text-decoration:none;border-radius:10px;display:flex;align-items:center" aria-label="Buy ${p.nm} now">⚡ Buy Now</a>
+
+    <div class="pd-info-list" role="list" aria-label="Product details">
+      <div class="pil-item" role="listitem"><span class="pil-lbl">Material</span><span class="pil-val">${p.material}</span></div>
+      <div class="pil-item" role="listitem"><span class="pil-lbl">Origin</span><span class="pil-val">${p.origin}</span></div>
+      <div class="pil-item" role="listitem"><span class="pil-lbl">Category</span><span class="pil-val">${p.cat}</span></div>
+      <div class="pil-item" role="listitem"><span class="pil-lbl">In Stock</span><span class="pil-val" style="color:var(--green)">✅ Available</span></div>
+      <div class="pil-item" role="listitem"><span class="pil-lbl">Returns</span><span class="pil-val">7-day return if defective</span></div>
+    </div>
+  </div>`;
+
+// Reviews
+const revs = BK_REVIEWS[p.id] || [];
+const revHTML = revs.length
+  ? revs.map(r => `<article class="rev-card" role="listitem" aria-label="Review by ${r.nm}">
+      <div class="rv-stars" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <p class="rv-txt">"${r.txt}"</p>
+      <div class="rv-auth"><div class="rv-av" aria-hidden="true">👤</div>
+        <div><p class="rv-nm">${r.nm}</p><p class="rv-lc">${r.date}</p></div>
+      </div><span class="rv-ver">✅ Verified</span></article>`).join('')
+  : `<p style="color:var(--txl);font-size:13px">No reviews yet — be the first to review!</p>`;
+
+document.getElementById('revSection').innerHTML = `
+  <h2 class="rev-sec-hdr" id="reviews">Customer Reviews (${revs.length})</h2>
+  <div class="rev-list" role="list" aria-label="Reviews">${revHTML}</div>
+  <div style="margin-top:24px;padding:20px;background:#fff;border-radius:12px;border:1.5px solid var(--bd)">
+    <h3 style="font-size:15px;font-weight:800;margin-bottom:14px">Write a Review</h3>
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <div class="form-group" style="flex:1;min-width:200px;margin:0">
+        <label class="form-label" for="rvName">Your Name</label>
+        <input class="form-input" id="rvName" placeholder="Your name">
+      </div>
+      <div class="form-group" style="flex:1;min-width:200px;margin:0">
+        <label class="form-label" for="rvLoc">City</label>
+        <input class="form-input" id="rvLoc" placeholder="Mumbai">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Rating</label>
+      <div style="display:flex;gap:8px" role="radiogroup" aria-label="Select rating">
+        ${[5,4,3,2,1].map(n => `<button class="opt-btn${n===5?' act':''}" onclick="selRating(this,${n})" role="radio" aria-checked="${n===5}" aria-label="${n} star${n>1?'s':''}">${'★'.repeat(n)}</button>`).join('')}
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label" for="rvTxt">Review</label>
+      <textarea class="form-textarea" id="rvTxt" rows="3" placeholder="Share your experience…" aria-label="Write your review"></textarea>
+    </div>
+    <button class="btn-p" onclick="submitReview()" aria-label="Submit review">Submit Review</button>
+  </div>`;
+
+function selOpt(btn, type, val) {
+  if (type === 'size') selSize = val;
+  else selStyle = val;
+  btn.closest('.opt-row').querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('act'); b.setAttribute('aria-checked','false'); });
+  btn.classList.add('act'); btn.setAttribute('aria-checked','true');
+  bkAnnounce(type + ' selected: ' + val);
+}
+function chQty(d) {
+  qty = Math.max(1, qty + d);
+  const el = document.getElementById('qtyDisp');
+  el.textContent = qty; el.setAttribute('aria-label','Quantity: '+qty);
+}
+function addToCartClick() {
+  BK.addToCart(p.id, qty, { name: document.getElementById('persName')?.value, msg: document.getElementById('persMsg')?.value });
+  bkToast(`🛒 ${p.nm} added!`, `Qty: ${qty} · ₹${p.price*qty}`);
+  BK.updateBadges();
+}
+function toggleWish() {
+  const added = BK.toggleWish(p.id);
+  const btn = document.getElementById('wishBtn');
+  btn.textContent = added ? '❤️' : '🤍';
+  btn.setAttribute('aria-pressed', added);
+  btn.setAttribute('aria-label', (added?'Remove from':'Add to') + ' wishlist: ' + p.nm);
+  bkToast(added ? `❤️ Added to wishlist` : `💔 Removed from wishlist`, p.nm, added?'❤️':'💔');
+}
+function addToWishClick() { toggleWish(); }
+function selRating(btn, n) {
+  btn.closest('[role=radiogroup]').querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('act'); b.setAttribute('aria-checked','false'); });
+  btn.classList.add('act'); btn.setAttribute('aria-checked','true');
+}
+function submitReview() {
+  const nm = document.getElementById('rvName').value.trim();
+  const txt = document.getElementById('rvTxt').value.trim();
+  if (!nm || !txt) { bkToast('⚠️ Please fill name and review', '', '⚠️'); return; }
+  bkToast('✅ Review submitted! Thank you.', nm, '✅');
+  document.getElementById('rvName').value = '';
+  document.getElementById('rvTxt').value = '';
+  bkAnnounce('Review submitted successfully. Thank you, ' + nm);
+}
+
+BK.updateBadges();
+</script>
+</body>
+</html>

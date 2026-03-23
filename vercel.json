@@ -1,0 +1,25 @@
+{
+  "rewrites": [
+    { "source": "/admin/login",      "destination": "/admin/login.html" },
+    { "source": "/admin/dashboard",  "destination": "/admin/dashboard.html" },
+    { "source": "/admin/orders",     "destination": "/admin/orders.html" },
+    { "source": "/admin/products",   "destination": "/admin/products.html" },
+    { "source": "/admin/categories", "destination": "/admin/categories.html" },
+    { "source": "/admin/inventory",  "destination": "/admin/inventory.html" },
+    { "source": "/admin/customers",  "destination": "/admin/customers.html" },
+    { "source": "/admin/coupons",    "destination": "/admin/coupons.html" },
+    { "source": "/admin/reports",    "destination": "/admin/reports.html" },
+    { "source": "/admin/staff",      "destination": "/admin/staff.html" },
+    { "source": "/admin/settings",   "destination": "/admin/settings.html" },
+    { "source": "/admin",            "destination": "/admin/login.html" },
+    { "source": "/home",             "destination": "/home.html" },
+    { "source": "/products",         "destination": "/products.html" },
+    { "source": "/cart",             "destination": "/cart.html" },
+    { "source": "/checkout",         "destination": "/checkout.html" },
+    { "source": "/wishlist",         "destination": "/wishlist.html" },
+    { "source": "/customize",        "destination": "/customize.html" },
+    { "source": "/track-order",      "destination": "/track-order.html" },
+    { "source": "/account",          "destination": "/account.html" },
+    { "source": "/product-detail",   "destination": "/product-detail.html" }
+  ]
+}

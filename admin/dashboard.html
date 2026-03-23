@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+<div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('dashboard.html') + `
+<div class="stat-row" role="list" aria-label="Dashboard statistics">
+  <div class="stat-card" role="listitem" aria-label="Today Revenue: 84,290 rupees, up 12 percent">
+    <span class="sc-ico" aria-hidden="true">💰</span>
+    <div class="sc-val">₹84,290</div><div class="sc-lbl">Today Revenue</div>
+    <div class="sc-chg up">↑ 12% vs yesterday</div>
+  </div>
+  <div class="stat-card" role="listitem" aria-label="Orders Today: 142, up 8 percent">
+    <span class="sc-ico" aria-hidden="true">🛒</span>
+    <div class="sc-val">142</div><div class="sc-lbl">Orders Today</div>
+    <div class="sc-chg up">↑ 8% vs yesterday</div>
+  </div>
+  <div class="stat-card" role="listitem" aria-label="Pending Dispatch: 38 orders">
+    <span class="sc-ico" aria-hidden="true">⏳</span>
+    <div class="sc-val">38</div><div class="sc-lbl">Pending Dispatch</div>
+    <div class="sc-chg dn">↑ 4 need urgent action</div>
+  </div>
+  <div class="stat-card" role="listitem" aria-label="New Customers: 29 today">
+    <span class="sc-ico" aria-hidden="true">👥</span>
+    <div class="sc-val">29</div><div class="sc-lbl">New Customers</div>
+    <div class="sc-chg up">↑ 19% vs yesterday</div>
+  </div>
+  <div class="stat-card" role="listitem" aria-label="Returns: 2 requests">
+    <span class="sc-ico" aria-hidden="true">↩️</span>
+    <div class="sc-val">2</div><div class="sc-lbl">Return Requests</div>
+    <div class="sc-chg dn">Needs review</div>
+  </div>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr">
+    <h2 class="admin-table-title">Recent Orders</h2>
+    <a href="orders.html" class="btn-p" style="padding:7px 16px;font-size:12px;border-radius:8px">View All →</a>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Recent orders">
+    <thead><tr>
+      <th scope="col">Order ID</th><th scope="col">Customer</th><th scope="col">Product</th>
+      <th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Action</th>
+    </tr></thead>
+    <tbody id="dashOrders"></tbody>
+  </table>
+  </div>
+</div>
+` + adminShellClose();
+
+const ORDERS=[
+  {id:'#BK2401',cust:'Priya Sharma',prod:'Royal Zardozi Rakhi',amt:'₹349',status:'Delivered',cls:'badge-green'},
+  {id:'#BK2402',cust:'Anjali Mehta',prod:'Festival Grand Hamper',amt:'₹999',status:'Shipped',cls:'badge-blue'},
+  {id:'#BK2403',cust:'Kavita Joshi',prod:'Sterling Silver Rakhi',amt:'₹1798',status:'Processing',cls:'badge-gold'},
+  {id:'#BK2404',cust:'Sunita Patel',prod:'Chota Bheem Rakhi',amt:'₹129',status:'Pending',cls:'badge-gray'},
+  {id:'#BK2405',cust:'Meena Roy',prod:'Rakhi + Kaju Katli',amt:'₹599',status:'Delivered',cls:'badge-green'},
+];
+document.getElementById('dashOrders').innerHTML=ORDERS.map(o=>`
+  <tr>
+    <td><strong>${o.id}</strong></td>
+    <td>${o.cust}</td><td>${o.prod}</td><td><strong>${o.amt}</strong></td>
+    <td><span class="badge ${o.cls}">${o.status}</span></td>
+    <td><div class="at-actions">
+      <a href="orders.html" class="at-btn view" aria-label="View order ${o.id}">View</a>
+    </div></td>
+  </tr>`).join('');
+</script></body></html>

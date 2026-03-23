@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Checkout — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:var(--bgg)}
+.co-wrap{max-width:1000px;margin:0 auto;padding:24px 4%}
+.co-top{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r);padding:16px 20px;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.co-logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:800}
+.co-logo span{color:var(--pr)}
+.co-steps{display:flex;align-items:center;margin-left:auto}
+.co-step{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--txl)}
+.co-step.act{color:var(--pr)}.co-step.done{color:var(--green)}
+.co-step-n{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+.co-sep{width:20px;height:2px;background:var(--bd);margin:0 6px}
+.co-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.co-panel{background:#fff;border-radius:var(--r);padding:24px;border:1.5px solid var(--bd)}
+.co-sec-ttl{font-size:15px;font-weight:800;color:var(--tx);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.co-fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.co-full{grid-column:1/-1}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slot{border:1.5px solid var(--bd);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slot:hover{border-color:var(--pr)}
+.slot.act{background:#FFF3EE;border-color:var(--pr)}
+.slot-t{font-size:12px;font-weight:800;color:var(--tx)}
+.slot-l{font-size:10px;color:var(--txl);margin-top:2px}
+.slot-p{font-size:11px;font-weight:800;color:var(--green);margin-top:2px}
+.pay-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.pay-m{border:1.5px solid var(--bd);border-radius:10px;padding:13px 15px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:11px;min-height:56px}
+.pay-m:hover{border-color:var(--pr)}
+.pay-m.act{background:#FFF3EE;border-color:var(--pr)}
+.pay-ico{font-size:22px;flex-shrink:0}
+.pay-nm{font-size:14px;font-weight:800;color:var(--tx)}
+.pay-sub{font-size:11px;color:var(--txl)}
+.pay-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.pay-m.act .pay-radio{border-color:var(--pr)}
+.pay-m.act .pay-radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pr);display:block}
+.co-sum{background:#fff;border-radius:var(--r);padding:20px;position:sticky;top:20px;border:1.5px solid var(--bd)}
+.cos-ttl{font-size:14px;font-weight:800;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.cos-item{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.cos-emo{font-size:28px;background:var(--bgg);width:44px;height:44px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.cos-nm{font-size:13px;font-weight:700;flex:1}
+.cos-p{font-size:14px;font-weight:800}
+.cos-row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--txm);margin-bottom:6px}
+.cos-row.tot{font-size:16px;font-weight:900;color:var(--tx);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+.cos-row.tot .cv{color:var(--pr)}
+.order-ok{display:none;text-align:center;padding:40px 20px}
+.order-ok.show{display:block}
+.ok-ico{font-size:72px;margin-bottom:16px;display:block;animation:popIn .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.ok-ttl{font-family:"Playfair Display",serif;font-size:26px;font-weight:800;margin-bottom:7px}
+.ok-sub{font-size:13px;color:var(--txm);margin-bottom:20px;line-height:1.6}
+.ok-id{background:var(--bgg);border-radius:9px;padding:11px 22px;font-size:15px;font-weight:900;margin-bottom:20px;display:inline-block}
+@media(max-width:760px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}.co-fg{grid-template-columns:1fr}.slot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main id="main-content">
+<div class="co-wrap">
+  <div class="co-top" role="banner">
+    <a href="home.html" class="co-logo" aria-label="BandhanKart home"><span>Bandhan</span>Kart</a>
+    <nav class="co-steps" aria-label="Checkout progress">
+      <div class="co-step act" id="cst1" aria-current="step"><div class="co-step-n">1</div><span>Address</span></div>
+      <div class="co-sep" aria-hidden="true"></div>
+      <div class="co-step" id="cst2"><div class="co-step-n">2</div><span>Delivery</span></div>
+      <div class="co-sep" aria-hidden="true"></div>
+      <div class="co-step" id="cst3"><div class="co-step-n">3</div><span>Payment</span></div>
+    </nav>
+    <a href="cart.html" class="btn-ghost" style="font-size:12px;padding:7px 14px;min-height:36px;margin-left:auto" aria-label="Return to cart">← Back to Cart</a>
+  </div>
+
+  <div id="orderOK" class="order-ok co-panel" role="status" aria-live="polite" aria-atomic="true">
+    <span class="ok-ico" aria-hidden="true">🎊</span>
+    <h1 class="ok-ttl">Order Placed Successfully!</h1>
+    <p class="ok-sub">Your Rakhi is on its way! We'll send tracking details to your mobile/email.<br>Happy Raksha Bandhan! 🎀</p>
+    <div class="ok-id" aria-label="Your order ID">Order ID: <span id="okOrderId">#BK0000</span></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="track-order.html" class="btn-p">📦 Track Order</a>
+      <a href="home.html" class="btn-s">Continue Shopping</a>
+    </div>
+  </div>
+
+  <div id="coMainBody" class="co-grid">
+    <div class="co-panel">
+      <!-- STEP 1: ADDRESS -->
+      <fieldset id="cof1" style="border:none;padding:0">
+        <legend class="co-sec-ttl">📍 Delivery Address</legend>
+        <div class="co-fg">
+          <div class="form-group">
+            <label class="form-label" for="coFN">First Name <span class="req">*</span></label>
+            <input class="form-input" id="coFN" placeholder="Priya" autocomplete="given-name" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coLN">Last Name <span class="req">*</span></label>
+            <input class="form-input" id="coLN" placeholder="Sharma" autocomplete="family-name" required aria-required="true">
+          </div>
+          <div class="form-group co-full">
+            <label class="form-label" for="coEm">Email <span class="req">*</span></label>
+            <input class="form-input" id="coEm" type="email" placeholder="priya@gmail.com" autocomplete="email" required aria-required="true">
+          </div>
+          <div class="form-group co-full">
+            <label class="form-label" for="coMob">Mobile <span class="req">*</span></label>
+            <input class="form-input" id="coMob" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required aria-required="true">
+          </div>
+          <div class="form-group co-full">
+            <label class="form-label" for="coA1">Address Line 1 <span class="req">*</span></label>
+            <input class="form-input" id="coA1" placeholder="House no, Building, Street" autocomplete="address-line1" required aria-required="true">
+          </div>
+          <div class="form-group co-full">
+            <label class="form-label" for="coA2">Address Line 2</label>
+            <input class="form-input" id="coA2" placeholder="Landmark, Area (optional)" autocomplete="address-line2">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coCity">City <span class="req">*</span></label>
+            <input class="form-input" id="coCity" placeholder="Mumbai" autocomplete="address-level2" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coState">State <span class="req">*</span></label>
+            <select class="form-select" id="coState" autocomplete="address-level1" required aria-required="true">
+              <option value="">Select State</option>
+              <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option>
+              <option>Gujarat</option><option>Tamil Nadu</option><option>Rajasthan</option>
+              <option>West Bengal</option><option>Telangana</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coPIN">Pincode <span class="req">*</span></label>
+            <input class="form-input" id="coPIN" placeholder="400001" maxlength="6"
+              autocomplete="postal-code" inputmode="numeric" required aria-required="true">
+          </div>
+          <div class="form-group co-full">
+            <label class="form-label" for="coGift">🎁 Gift Message (optional)</label>
+            <input class="form-input" id="coGift" placeholder="Happy Raksha Bandhan! Love you bhaiya 🎀">
+            <p class="form-hint">This message will be printed on a gift card with your order</p>
+          </div>
+        </div>
+        <button class="btn-p" onclick="coStep(2)" style="width:100%;border-radius:9px;font-size:15px" aria-label="Continue to delivery step 2">Continue to Delivery →</button>
+      </fieldset>
+
+      <!-- STEP 2: DELIVERY -->
+      <fieldset id="cof2" style="display:none;border:none;padding:0">
+        <legend class="co-sec-ttl">🚚 Choose Delivery Slot</legend>
+        <div class="slot-grid" role="radiogroup" aria-label="Select delivery slot">
+          <div class="slot act" onclick="selSlot(this)" role="radio" aria-checked="true" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){selSlot(this);event.preventDefault()}">
+            <div class="slot-t">Same Day</div><div class="slot-l">Today by 8 PM</div><div class="slot-p">FREE</div>
+          </div>
+          <div class="slot" onclick="selSlot(this)" role="radio" aria-checked="false" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){selSlot(this);event.preventDefault()}">
+            <div class="slot-t">Next Day</div><div class="slot-l">Tomorrow by 8 PM</div><div class="slot-p">FREE</div>
+          </div>
+          <div class="slot" onclick="selSlot(this)" role="radio" aria-checked="false" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){selSlot(this);event.preventDefault()}">
+            <div class="slot-t">Express</div><div class="slot-l">Today by 4 PM</div><div class="slot-p">+₹49</div>
+          </div>
+          <div class="slot" onclick="selSlot(this)" role="radio" aria-checked="false" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){selSlot(this);event.preventDefault()}">
+            <div class="slot-t">Standard</div><div class="slot-l">2-4 days</div><div class="slot-p">FREE</div>
+          </div>
+          <div class="slot" onclick="selSlot(this)" role="radio" aria-checked="false" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){selSlot(this);event.preventDefault()}">
+            <div class="slot-t">International</div><div class="slot-l">5-7 days</div><div class="slot-p">₹599</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-s" onclick="coStep(1)" aria-label="Back to address step">← Back</button>
+          <button class="btn-p" onclick="coStep(3)" style="flex:1" aria-label="Continue to payment step 3">Continue to Payment →</button>
+        </div>
+      </fieldset>
+
+      <!-- STEP 3: PAYMENT -->
+      <fieldset id="cof3" style="display:none;border:none;padding:0">
+        <legend class="co-sec-ttl">💳 Payment Method</legend>
+        <div class="pay-grid" role="radiogroup" aria-label="Choose payment method">
+          <div class="pay-m act" onclick="selPay(this)" role="radio" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selPay(this);event.preventDefault()}">
+            <span class="pay-ico" aria-hidden="true">📱</span>
+            <div><div class="pay-nm">UPI</div><div class="pay-sub">GPay, PhonePe, Paytm, BHIM</div></div>
+            <div class="pay-radio" aria-hidden="true"></div>
+          </div>
+          <div class="pay-m" onclick="selPay(this)" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selPay(this);event.preventDefault()}">
+            <span class="pay-ico" aria-hidden="true">💳</span>
+            <div><div class="pay-nm">Credit / Debit Card</div><div class="pay-sub">Visa, Mastercard, RuPay</div></div>
+            <div class="pay-radio" aria-hidden="true"></div>
+          </div>
+          <div class="pay-m" onclick="selPay(this)" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selPay(this);event.preventDefault()}">
+            <span class="pay-ico" aria-hidden="true">🏦</span>
+            <div><div class="pay-nm">Net Banking</div><div class="pay-sub">All major banks supported</div></div>
+            <div class="pay-radio" aria-hidden="true"></div>
+          </div>
+          <div class="pay-m" onclick="selPay(this)" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selPay(this);event.preventDefault()}">
+            <span class="pay-ico" aria-hidden="true">💵</span>
+            <div><div class="pay-nm">Cash on Delivery</div><div class="pay-sub">Pay on arrival (max ₹5000)</div></div>
+            <div class="pay-radio" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div style="background:var(--bgg);border-radius:9px;padding:12px;margin-bottom:14px;font-size:12px;color:var(--txm);font-weight:600" role="note">
+          🔒 100% secure. BandhanKart never stores your card details.
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-s" onclick="coStep(2)" aria-label="Back to delivery step">← Back</button>
+          <button class="btn-p" onclick="placeOrder()" style="flex:1;font-size:15px;font-weight:900" aria-label="Place your order">🎀 Place Order →</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- ORDER SUMMARY SIDEBAR -->
+    <aside class="co-sum" aria-label="Order summary">
+      <h2 class="cos-ttl">Order Summary</h2>
+      <div id="coSumItems" role="list" aria-label="Items in order"></div>
+      <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0">
+      <div class="cos-row"><span>Subtotal</span><span id="coSub">₹0</span></div>
+      <div class="cos-row"><span>Delivery</span><span style="color:var(--green)">FREE</span></div>
+      <div class="cos-row"><span>Discount</span><span id="coDisc" style="color:var(--green)">-₹0</span></div>
+      <div class="cos-row tot"><span>Total</span><span class="cv" id="coTot">₹0</span></div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<div id="a11y-live" class="sr-only" aria-live="polite" aria-atomic="true" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="tIco">✅</span><div><div class="ts-msg" id="tMsg"></div><div class="ts-sub" id="tSub"></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+function coStep(n) {
+  [1,2,3].forEach(i => {
+    const step = document.getElementById('cst'+i);
+    const form = document.getElementById('cof'+i);
+    if (form) form.style.display = i === n ? 'block' : 'none';
+    if (step) {
+      step.className = 'co-step' + (i === n ? ' act' : i < n ? ' done' : '');
+      step.setAttribute('aria-current', i === n ? 'step' : 'false');
+    }
+  });
+  const labels = ['','Delivery Address','Choose Delivery Slot','Payment Method'];
+  bkAnnounce('Step ' + n + ' of 3: ' + labels[n]);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function selSlot(el) {
+  document.querySelectorAll('.slot').forEach(s => { s.classList.remove('act'); s.setAttribute('aria-checked','false'); });
+  el.classList.add('act'); el.setAttribute('aria-checked','true');
+  bkAnnounce('Delivery slot selected: ' + el.querySelector('.slot-t').textContent);
+}
+function selPay(el) {
+  document.querySelectorAll('.pay-m').forEach(m => { m.classList.remove('act'); m.setAttribute('aria-checked','false'); });
+  el.classList.add('act'); el.setAttribute('aria-checked','true');
+  bkAnnounce('Payment: ' + el.querySelector('.pay-nm').textContent + ' selected');
+}
+
+function renderCoSum() {
+  const cart = BK.state.cart;
+  const sub = BK.cartTotal();
+  const disc = BK.state.couponDisc || 0;
+  document.getElementById('coSumItems').innerHTML = cart.map(c =>
+    `<div class="cos-item" role="listitem" aria-label="${c.nm} x${c.qty}, ₹${c.price*c.qty}">
+      <div class="cos-emo" aria-hidden="true">${c.emo}</div>
+      <div class="cos-nm">${c.nm}<br><small style="color:var(--txl)">Qty: ${c.qty}</small></div>
+      <div class="cos-p">₹${c.price*c.qty}</div>
+    </div>`).join('');
+  document.getElementById('coSub').textContent = '₹' + sub;
+  document.getElementById('coDisc').textContent = '-₹' + disc;
+  document.getElementById('coTot').textContent = '₹' + (sub - disc);
+}
+
+function placeOrder() {
+  const oid = '#BK' + Date.now().toString().slice(-6);
+  document.getElementById('okOrderId').textContent = oid;
+  document.getElementById('coMainBody').style.display = 'none';
+  document.getElementById('orderOK').classList.add('show');
+  document.getElementById('orderOK').focus();
+  BK.state.cart = []; BK.saveCart(); BK.updateBadges();
+  bkAnnounce('Order placed! Your order ID is ' + oid + '. Your Rakhi is on its way!');
+}
+
+// Init
+if (!BK.state.cart.length) window.location.href = 'cart.html';
+renderCoSum();
+</script>
+</body>
+</html>

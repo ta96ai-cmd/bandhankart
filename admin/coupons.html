@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Coupons — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<div class="admin-modal" id="cpModal" role="dialog" aria-modal="true" aria-label="Coupon editor">
+  <div class="am-box"><div class="am-hd"><h2 class="am-title">Create Coupon</h2><button class="am-x" onclick="document.getElementById('cpModal').classList.remove('open')" aria-label="Close">✕</button></div>
+  <div class="am-body">
+    <div class="form-group"><label class="form-label" for="cpCode">Coupon Code <span class="req">*</span></label><input class="form-input" id="cpCode" placeholder="SUMMER20" oninput="this.value=this.value.toUpperCase()"></div>
+    <div class="admin-fg">
+      <div class="form-group"><label class="form-label" for="cpType">Discount Type</label>
+        <select class="form-select" id="cpType"><option value="percent">Percentage %</option><option value="flat">Flat ₹</option><option value="ship">Free Shipping</option></select>
+      </div>
+      <div class="form-group"><label class="form-label" for="cpVal">Discount Value</label><input class="form-input" id="cpVal" type="number" placeholder="20"></div>
+      <div class="form-group"><label class="form-label" for="cpMin">Min Order ₹</label><input class="form-input" id="cpMin" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label" for="cpMax">Max Uses</label><input class="form-input" id="cpMax" type="number" placeholder="500"></div>
+      <div class="form-group"><label class="form-label" for="cpExp">Expiry Date</label><input class="form-input" id="cpExp" type="date"></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-s" onclick="document.getElementById('cpModal').classList.remove('open')" style="flex:1">Cancel</button>
+      <button class="btn-p" onclick="saveCoupon()" style="flex:2">🎟️ Create Coupon</button>
+    </div>
+  </div></div>
+</div>
+<script src="../js/data.js"></script><script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('coupons.html') + `
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+  <button class="btn-p" style="padding:8px 18px;font-size:13px;border-radius:8px" onclick="document.getElementById('cpModal').classList.add('open');document.getElementById('cpCode').focus()">+ Create Coupon</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr"><h2 class="admin-table-title">Active Coupons</h2></div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Coupons"><thead><tr>
+    <th scope="col">Code</th><th scope="col">Type</th><th scope="col">Discount</th><th scope="col">Min Order</th><th scope="col">Expires</th><th scope="col">Status</th><th scope="col">Actions</th>
+  </tr></thead><tbody id="cpBody"></tbody></table></div>
+</div>` + adminShellClose();
+
+let coupons = Object.entries(BK_COUPONS).map(([code,c])=>({code,...c,active:true}));
+function renderCoupons(){
+  document.getElementById('cpBody').innerHTML = coupons.map(c=>`
+    <tr>
+      <td><strong style="font-size:14px;letter-spacing:1px">${c.code}</strong></td>
+      <td>${c.type==='percent'?'Percentage':c.type==='flat'?'Flat Amount':'Free Shipping'}</td>
+      <td style="font-weight:800;color:var(--green)">${c.type==='percent'?c.val+'%':c.type==='flat'?'₹'+c.val:'FREE SHIP'}</td>
+      <td>${c.min?'₹'+c.min:'None'}</td>
+      <td>${c.expires}</td>
+      <td><span class="badge ${c.active?'badge-green':'badge-gray'}">${c.active?'Active':'Inactive'}</span></td>
+      <td><div class="at-actions">
+        <button class="at-btn edit" onclick="toggleCoupon('${c.code}')" aria-label="Toggle coupon ${c.code}">${c.active?'Disable':'Enable'}</button>
+        <button class="at-btn del" onclick="deleteCoupon('${c.code}')" aria-label="Delete coupon ${c.code}">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+function toggleCoupon(code){ const c=coupons.find(x=>x.code===code); if(c){c.active=!c.active;renderCoupons();adminToast('Coupon '+code+(c.active?' enabled':' disabled'));} }
+function deleteCoupon(code){ adminConfirm('Delete coupon '+code+'?',()=>{ coupons=coupons.filter(c=>c.code!==code); renderCoupons(); adminToast('Coupon deleted'); }); }
+function saveCoupon(){
+  const code=document.getElementById('cpCode').value.trim();
+  if(!code){adminToast('Coupon code required','error');return;}
+  coupons.push({code,type:document.getElementById('cpType').value,val:parseInt(document.getElementById('cpVal').value)||0,min:parseInt(document.getElementById('cpMin').value)||0,maxUses:parseInt(document.getElementById('cpMax').value)||999,expires:document.getElementById('cpExp').value||'2025-12-31',active:true});
+  renderCoupons(); adminToast('Coupon '+code+' created!');
+  document.getElementById('cpModal').classList.remove('open');
+}
+renderCoupons();
+</script></body></html>

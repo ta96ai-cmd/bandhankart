@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Account — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.acc-wrap{max-width:960px;margin:0 auto;padding:24px 4%;display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.acc-sidebar{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;position:sticky;top:110px}
+.acc-profile{background:linear-gradient(135deg,var(--pr),var(--prd));padding:24px;text-align:center}
+.acc-av{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px}
+.acc-nm{font-size:16px;font-weight:800;color:#fff}
+.acc-cnt{font-size:12px;color:rgba(255,255,255,.75)}
+.acc-menu-item{display:flex;align-items:center;gap:10px;padding:13px 18px;font-size:14px;font-weight:700;color:var(--txm);border-bottom:1px solid #F5F5F5;cursor:pointer;transition:all .15s;min-height:48px;background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left}
+.acc-menu-item:last-child{border-bottom:none}
+.acc-menu-item:hover{color:var(--pr);background:var(--bgw)}
+.acc-menu-item.act{color:var(--pr);background:#FFF3EE;border-left:3px solid var(--pr)}
+.acc-menu-ico{font-size:18px;flex-shrink:0}
+.acc-panel{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:24px;min-height:400px}
+.ap-ttl{font-size:17px;font-weight:800;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.order-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #F5F5F5}
+.order-row:last-child{border-bottom:none}
+.or-emo{font-size:34px;background:var(--bgg);width:56px;height:56px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.or-info{flex:1}
+.or-id{font-size:12px;color:var(--txl);font-weight:700;margin-bottom:2px}
+.or-nm{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:3px}
+.or-date{font-size:12px;color:var(--txl)}
+.or-right{text-align:right;flex-shrink:0}
+.or-amt{font-size:15px;font-weight:900}
+.or-track{font-size:11px;font-weight:800;color:var(--pr);cursor:pointer;margin-top:4px;display:block;background:none;border:none;padding:2px 0}
+.or-track:hover{text-decoration:underline}
+.addr-card{border:1.5px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:12px;position:relative}
+.addr-card.def{border-color:var(--green)}
+.addr-def-badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;color:var(--green);background:#E6F9ED;padding:2px 8px;border-radius:4px}
+.addr-nm{font-size:14px;font-weight:800;margin-bottom:3px}
+.addr-txt{font-size:13px;color:var(--txm);line-height:1.6}
+.addr-btns{display:flex;gap:8px;margin-top:10px}
+@media(max-width:720px){.acc-wrap{grid-template-columns:1fr}.acc-sidebar{position:static}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a><span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page">My Account</span>
+  </nav>
+</div>
+<div class="acc-wrap">
+  <div class="acc-sidebar">
+    <div class="acc-profile" role="banner">
+      <div class="acc-av" aria-hidden="true">👤</div>
+      <p class="acc-nm" id="accNm">Guest User</p>
+      <p class="acc-cnt" id="accCnt"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f777a7373705f7a677e726f737a317c7072">[email&#160;protected]</a></p>
+    </div>
+    <nav aria-label="Account navigation">
+      <button class="acc-menu-item act" onclick="showTab('orders',this)" aria-controls="tabOrders" aria-selected="true">
+        <span class="acc-menu-ico" aria-hidden="true">📦</span>My Orders
+      </button>
+      <button class="acc-menu-item" onclick="showTab('wishlist',this)" aria-controls="tabWishlist" aria-selected="false">
+        <span class="acc-menu-ico" aria-hidden="true">❤️</span>Wishlist
+      </button>
+      <button class="acc-menu-item" onclick="showTab('address',this)" aria-controls="tabAddress" aria-selected="false">
+        <span class="acc-menu-ico" aria-hidden="true">📍</span>Addresses
+      </button>
+      <button class="acc-menu-item" onclick="showTab('profile',this)" aria-controls="tabProfile" aria-selected="false">
+        <span class="acc-menu-ico" aria-hidden="true">✏️</span>Edit Profile
+      </button>
+      <button class="acc-menu-item" onclick="doLogout()" aria-label="Log out of account">
+        <span class="acc-menu-ico" aria-hidden="true">🔓</span>Logout
+      </button>
+    </nav>
+  </div>
+
+  <div class="acc-panel" role="main" aria-label="Account content">
+    <!-- ORDERS TAB -->
+    <div id="tabOrders" role="tabpanel" aria-label="My Orders">
+      <h2 class="ap-ttl">📦 My Orders (3)</h2>
+      <div role="list" aria-label="Order history">
+        <div class="order-row" role="listitem" aria-label="Order BK2401: Royal Zardozi Rakhi, delivered">
+          <div class="or-emo" aria-hidden="true">🎀</div>
+          <div class="or-info">
+            <p class="or-id">Order #BK2401</p>
+            <p class="or-nm">Royal Zardozi Rakhi × 1</p>
+            <p class="or-date">Placed: Aug 5, 2025</p>
+            <span class="badge badge-green">✅ Delivered</span>
+          </div>
+          <div class="or-right">
+            <p class="or-amt">₹349</p>
+            <a class="or-track" href="track-order.html?id=BK2401">Track →</a>
+          </div>
+        </div>
+        <div class="order-row" role="listitem" aria-label="Order BK2402: Festival Grand Hamper, out for delivery">
+          <div class="or-emo" aria-hidden="true">🎁</div>
+          <div class="or-info">
+            <p class="or-id">Order #BK2402</p>
+            <p class="or-nm">Festival Grand Hamper × 1</p>
+            <p class="or-date">Placed: Aug 7, 2025</p>
+            <span class="badge badge-blue">🚚 Out for Delivery</span>
+          </div>
+          <div class="or-right">
+            <p class="or-amt">₹999</p>
+            <a class="or-track" href="track-order.html?id=BK2402">Track →</a>
+          </div>
+        </div>
+        <div class="order-row" role="listitem" aria-label="Order BK2403: Sterling Silver Rakhi, processing">
+          <div class="or-emo" aria-hidden="true">🪙</div>
+          <div class="or-info">
+            <p class="or-id">Order #BK2403</p>
+            <p class="or-nm">925 Sterling Silver Rakhi × 2</p>
+            <p class="or-date">Placed: Aug 8, 2025</p>
+            <span class="badge badge-gold">⏳ Processing</span>
+          </div>
+          <div class="or-right">
+            <p class="or-amt">₹1798</p>
+            <a class="or-track" href="track-order.html?id=BK2403">Track →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST TAB -->
+    <div id="tabWishlist" style="display:none" role="tabpanel" aria-label="My Wishlist">
+      <h2 class="ap-ttl">❤️ My Wishlist</h2>
+      <p style="font-size:13px;color:var(--txm);margin-bottom:16px">Items you've saved for later</p>
+      <div id="accWLGrid" class="prod-grid" role="list"></div>
+      <div id="accWLEmpty" style="display:none" class="empty-state" style="padding:40px 0">
+        <div class="empty-ico">❤️</div>
+        <h3 class="empty-title">Wishlist is empty</h3>
+        <a href="products.html" class="btn-p">Browse Rakhis</a>
+      </div>
+      <a href="wishlist.html" class="btn-s" style="margin-top:14px;display:inline-flex">View Full Wishlist →</a>
+    </div>
+
+    <!-- ADDRESS TAB -->
+    <div id="tabAddress" style="display:none" role="tabpanel" aria-label="Saved Addresses">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 class="ap-ttl" style="margin:0;border:none;padding:0">📍 Saved Addresses</h2>
+        <button class="btn-p" style="padding:8px 16px;font-size:13px" aria-label="Add new address">+ Add New</button>
+      </div>
+      <div class="addr-card def" role="article" aria-label="Default address: Priya Sharma, Mumbai">
+        <span class="addr-def-badge">✅ Default</span>
+        <p class="addr-nm">Priya Sharma · 📱 +91 98765 43210</p>
+        <p class="addr-txt">402, Sea View Apartments, Andheri West<br>Mumbai, Maharashtra — 400053</p>
+        <div class="addr-btns">
+          <button class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px" aria-label="Edit this address">Edit</button>
+          <button class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px;color:var(--pr)" aria-label="Delete this address">Delete</button>
+        </div>
+      </div>
+      <div class="addr-card" role="article" aria-label="Address: Priya's Parental Home, Pune">
+        <p class="addr-nm">Priya's Parental Home · 📱 +91 87654 32109</p>
+        <p class="addr-txt">12, Agarkar Nagar, Pune<br>Maharashtra — 411001</p>
+        <div class="addr-btns">
+          <button class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px" aria-label="Edit this address">Edit</button>
+          <button class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px" aria-label="Set as default address">Set Default</button>
+          <button class="btn-ghost" style="font-size:12px;padding:6px 14px;min-height:36px;color:var(--pr)" aria-label="Delete this address">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tabProfile" style="display:none" role="tabpanel" aria-label="Edit Profile">
+      <h2 class="ap-ttl">✏️ Edit Profile</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:500px">
+        <div class="form-group"><label class="form-label" for="pfFN">First Name</label><input class="form-input" id="pfFN" value="Priya" autocomplete="given-name"></div>
+        <div class="form-group"><label class="form-label" for="pfLN">Last Name</label><input class="form-input" id="pfLN" value="Sharma" autocomplete="family-name"></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label" for="pfEm">Email</label><input class="form-input" id="pfEm" type="email" value="priya.sharma@gmail.com" autocomplete="email"></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label" for="pfMob">Mobile</label><input class="form-input" id="pfMob" type="tel" value="+91 98765 43210" autocomplete="tel"></div>
+      </div>
+      <button class="btn-p" onclick="saveProfile()" style="margin-top:8px" aria-label="Save profile changes">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+</main>
+<div id="footer-root"></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+// Fill user info
+const u = BK.state.user;
+if (u) {
+  document.getElementById('accNm').textContent = u.name;
+  document.getElementById('accCnt').textContent = u.contact || 'Welcome!';
+}
+
+function showTab(tab, btn) {
+  ['orders','wishlist','address','profile'].forEach(t => {
+    const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (el) el.style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.acc-menu-item').forEach(b => { b.classList.remove('act'); b.setAttribute('aria-selected','false'); });
+  if (btn) { btn.classList.add('act'); btn.setAttribute('aria-selected','true'); }
+  if (tab === 'wishlist') renderAccWL();
+  bkAnnounce('Viewing: ' + tab);
+}
+
+function renderAccWL() {
+  const wl = BK.state.wishlist;
+  if (!wl.length) {
+    document.getElementById('accWLGrid').style.display = 'none';
+    document.getElementById('accWLEmpty').style.display = 'block';
+    return;
+  }
+  document.getElementById('accWLGrid').style.display = '';
+  document.getElementById('accWLEmpty').style.display = 'none';
+  document.getElementById('accWLGrid').innerHTML = wl.slice(0,4).map(p => bkProductCard(p)).join('');
+}
+
+function saveProfile() {
+  bkToast('✅ Profile updated!', '', '�

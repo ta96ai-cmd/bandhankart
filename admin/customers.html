@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Customers — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<script src="admin-shell.js"></script>
+<script>
+const CUSTOMERS=[
+  {nm:'Priya Sharma',  em:'priya.sharma@gmail.com', mob:'+91 98765 43210',city:'Mumbai',    orders:3,spend:'₹2,147',joined:'Jul 2025',status:'Active'},
+  {nm:'Anjali Mehta',  em:'anjali.m@yahoo.com',     mob:'+91 87654 32109',city:'Bengaluru', orders:1,spend:'₹999',  joined:'Aug 2025',status:'Active'},
+  {nm:'Kavita Joshi',  em:'kavita.j@outlook.com',   mob:'+91 76543 21098',city:'Noida',     orders:2,spend:'₹2,047',joined:'Jun 2025',status:'Active'},
+  {nm:'Sunita Patel',  em:'sunita.p@gmail.com',      mob:'+91 65432 10987',city:'Ahmedabad', orders:1,spend:'₹129',  joined:'Aug 2025',status:'New'},
+  {nm:'Meena Roy',     em:'meena.r@gmail.com',       mob:'+91 54321 09876',city:'Kolkata',   orders:4,spend:'₹3,540',joined:'May 2025',status:'VIP'},
+  {nm:'Divya Sharma',  em:'divya.s@gmail.com',       mob:'+91 43210 98765',city:'Jaipur',    orders:2,spend:'₹898',  joined:'Jul 2025',status:'Active'},
+  {nm:'Ritu Kapoor',   em:'ritu.k@gmail.com',        mob:'+91 32109 87654',city:'Delhi',     orders:1,spend:'₹249',  joined:'Aug 2025',status:'New'},
+  {nm:'Pooja Singh',   em:'pooja.s@gmail.com',       mob:'+91 21098 76543',city:'Hyderabad', orders:3,spend:'₹1,647',joined:'Jun 2025',status:'Active'},
+];
+const SCLS={Active:'badge-green',VIP:'badge-gold',New:'badge-blue',Blocked:'badge-red'};
+document.getElementById('shellRoot').innerHTML = adminShellHTML('customers.html') + `
+<div class="admin-filters">
+  <input class="admin-search" type="search" id="custSearch" placeholder="Search name, email…" oninput="filterCust()" aria-label="Search customers">
+  <select class="form-select" id="custStatus" style="min-width:130px;min-height:40px" onchange="filterCust()" aria-label="Filter by status">
+    <option value="">All Customers</option><option>Active</option><option>VIP</option><option>New</option><option>Blocked</option>
+  </select>
+  <button class="btn-p" style="padding:8px 16px;font-size:12px;border-radius:8px;margin-left:auto" onclick="adminToast('Customer export initiated!')" aria-label="Export customers">📥 Export</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr"><h2 class="admin-table-title">Customers <span id="custCnt" style="font-size:13px;color:var(--txl);font-weight:600"></span></h2></div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Customers list"><thead><tr>
+    <th scope="col">Customer</th><th scope="col">Contact</th><th scope="col">City</th>
+    <th scope="col">Orders</th><th scope="col">Total Spend</th><th scope="col">Joined</th><th scope="col">Status</th><th scope="col">Actions</th>
+  </tr></thead><tbody id="custBody"></tbody></table></div>
+</div>` + adminShellClose();
+
+function filterCust(){
+  const q=document.getElementById('custSearch').value.toLowerCase();
+  const st=document.getElementById('custStatus').value;
+  const list=CUSTOMERS.filter(c=>(!q||(c.nm+c.em).toLowerCase().includes(q))&&(!st||c.status===st));
+  document.getElementById('custCnt').textContent='('+list.length+')';
+  document.getElementById('custBody').innerHTML=list.map(c=>`
+    <tr>
+      <td><strong>${c.nm}</strong></td>
+      <td>${c.em}<br><small style="color:var(--txl)">${c.mob}</small></td>
+      <td>${c.city}</td>
+      <td style="font-weight:800">${c.orders}</td>
+      <td style="font-weight:800;color:var(--green)">${c.spend}</td>
+      <td>${c.joined}</td>
+      <td><span class="badge ${SCLS[c.status]||'badge-gray'}">${c.status}</span></td>
+      <td><div class="at-actions">
+        <button class="at-btn view" onclick="adminToast('${c.nm} profile')" aria-label="View ${c.nm} profile">View</button>
+        <button class="at-btn edit" onclick="adminToast('${c.nm} → Blocked','warning')" aria-label="Block ${c.nm}">Block</button>
+      </div></td>
+    </tr>`).join('');
+}
+filterCust();
+</script></body></html>

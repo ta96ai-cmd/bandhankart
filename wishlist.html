@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Wishlist — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a><span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page">My Wishlist</span>
+  </nav>
+  <h1 class="page-title">❤️ My Wishlist <span id="wlCount" style="font-size:18px;color:var(--txl);font-weight:600"></span></h1>
+  <p class="page-subtitle">Save your favourite Rakhis here</p>
+</div>
+<div class="sec">
+  <div id="wlEmpty" class="empty-state">
+    <div class="empty-ico">❤️</div>
+    <h2 class="empty-title">Your wishlist is empty</h2>
+    <p class="empty-sub">Tap the ❤️ heart on any product to save it here for later!</p>
+    <a href="products.html" class="btn-p">Browse Rakhis →</a>
+  </div>
+  <div id="wlGrid" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <p style="font-size:13px;color:var(--txl);font-weight:600" id="wlSubtitle"></p>
+      <button class="btn-ghost" onclick="clearWishlist()" style="font-size:12px;padding:7px 14px;min-height:36px" aria-label="Clear entire wishlist">🗑 Clear All</button>
+    </div>
+    <div class="prod-grid" id="wlItems" role="list" aria-label="Wishlist items" aria-live="polite"></div>
+  </div>
+</div>
+</main>
+<div id="footer-root"></div>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+function renderWishlist() {
+  const wl = BK.state.wishlist;
+  const cnt = wl.length;
+  document.getElementById('wlCount').textContent = cnt > 0 ? `(${cnt} item${cnt>1?'s':''})` : '';
+  if (!cnt) {
+    document.getElementById('wlEmpty').style.display = 'block';
+    document.getElementById('wlGrid').style.display = 'none';
+    return;
+  }
+  document.getElementById('wlEmpty').style.display = 'none';
+  document.getElementById('wlGrid').style.display = 'block';
+  document.getElementById('wlSubtitle').textContent = cnt + ' item' + (cnt>1?'s':'') + ' saved';
+
+  document.getElementById('wlItems').innerHTML = wl.map(p => {
+    const off = Math.round(((p.old - p.price) / p.old) * 100);
+    return `<article class="prod-card" role="listitem" aria-label="${p.nm}, ₹${p.price}">
+      <div class="pc-img">
+        <span class="pc-emo" aria-hidden="true">${p.emo}</span>
+        ${p.badge ? `<span class="pc-badge ${p.badge}">${p.badgeTxt}</span>` : ''}
+        <button class="pc-wish" onclick="removeFromWL(${p.id},this)"
+          aria-label="Remove ${p.nm} from wishlist" aria-pressed="true">❤️</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-rat" aria-label="Rating ${p.rating}">
+          <span class="pc-stars" aria-hidden="true">${'★'.repeat(Math.floor(p.rating))}</span>
+          <span class="pc-rev">${p.rating} (${p.reviews})</span>
+        </div>
+        <h3 class="pc-nm">${p.nm}</h3>
+        <p class="pc-del">🚚 ${p.delivery}</p>
+        <div class="pc-ft">
+          <div>
+            <span class="pc-price">₹${p.price}</span>
+            <span class="pc-old">₹${p.old}</span>
+            <span class="pc-off">${off}% off</span>
+          </div>
+          <button class="pc-add" onclick="moveToCart(${p.id})" aria-label="Move ${p.nm} to cart">🛒</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  BK.updateBadges();
+}
+
+function removeFromWL(id, btn) {
+  const p = BK.state.wishlist.find(x => x.id === id);
+  BK.toggleWish(id);
+  renderWishlist();
+  if(p) bkAnnounce(p.nm + ' removed from wishlist');
+}
+function moveToCart(id) {
+  BK.addToCart(id);
+  const p = BK.state.wishlist.find(x => x.id === id);
+  bkToast('🛒 Moved to cart!', p?.nm || '', '🛒');
+  BK.updateBadges();
+}
+function clearWishlist() {
+  if (!confirm('Clear your entire wishlist?')) return;
+  BK.state.wishlist = []; BK.saveWish();
+  renderWishlist();
+  bkAnnounce('Wishlist cleared');
+}
+renderWishlist();
+</script>
+</body>
+</html>

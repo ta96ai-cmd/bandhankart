@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Staff — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<div class="admin-modal" id="staffModal" role="dialog" aria-modal="true" aria-label="Staff account editor">
+  <div class="am-box"><div class="am-hd"><h2 class="am-title">Add Staff Account</h2><button class="am-x" onclick="document.getElementById('staffModal').classList.remove('open')" aria-label="Close">✕</button></div>
+  <div class="am-body">
+    <div class="admin-fg">
+      <div class="form-group"><label class="form-label" for="sfNm">Full Name <span class="req">*</span></label><input class="form-input" id="sfNm" placeholder="Staff member name"></div>
+      <div class="form-group"><label class="form-label" for="sfEm">Email <span class="req">*</span></label><input class="form-input" id="sfEm" type="email" placeholder="staff@bandhankart.in"></div>
+      <div class="form-group"><label class="form-label" for="sfRole">Role</label>
+        <select class="form-select" id="sfRole">
+          <option value="manager">Manager</option>
+          <option value="orders">Orders Staff</option>
+          <option value="inventory">Inventory Staff</option>
+          <option value="support">Support Staff</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" for="sfPwd">Temp Password</label><input class="form-input" id="sfPwd" type="password" placeholder="Set temporary password"></div>
+    </div>
+    <div style="margin-bottom:14px">
+      <p class="form-label" style="margin-bottom:10px">Permissions</p>
+      <div id="permGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-s" onclick="document.getElementById('staffModal').classList.remove('open')" style="flex:1">Cancel</button>
+      <button class="btn-p" onclick="saveStaff()" style="flex:2">+ Add Staff</button>
+    </div>
+  </div></div>
+</div>
+<script src="admin-shell.js"></script>
+<script>
+const PERMS=['View Orders','Edit Orders','View Products','Edit Products','View Customers','Manage Coupons','View Reports','Manage Staff'];
+const STAFF=[
+  {nm:'Rahul Verma',em:'manager@bandhankart.in',role:'Manager',status:'Active',lastLogin:'Today 10:24 AM'},
+  {nm:'Sneha Gupta',em:'orders@bandhankart.in',role:'Orders Staff',status:'Active',lastLogin:'Today 9:15 AM'},
+  {nm:'Amit Singh',em:'inventory@bandhankart.in',role:'Inventory Staff',status:'Active',lastLogin:'Yesterday 6:30 PM'},
+  {nm:'Pooja Nair',em:'support@bandhankart.in',role:'Support Staff',status:'Inactive',lastLogin:'Aug 3 2:10 PM'},
+];
+document.getElementById('shellRoot').innerHTML = adminShellHTML('staff.html') + `
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+  <button class="btn-p" style="padding:8px 18px;font-size:13px;border-radius:8px" onclick="openStaffModal()" aria-label="Add staff member">+ Add Staff</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr"><h2 class="admin-table-title">Staff Accounts (${STAFF.length})</h2></div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Staff accounts"><thead><tr>
+    <th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Last Login</th><th scope="col">Status</th><th scope="col">Actions</th>
+  </tr></thead>
+  <tbody>${STAFF.map(s=>`<tr>
+    <td><strong>${s.nm}</strong></td><td>${s.em}</td><td>${s.role}</td><td>${s.lastLogin}</td>
+    <td><span class="badge ${s.status==='Active'?'badge-green':'badge-gray'}">${s.status}</span></td>
+    <td><div class="at-actions">
+      <button class="at-btn edit" onclick="adminToast('Reset password for ${s.nm}')" aria-label="Reset password for ${s.nm}">Reset PWD</button>
+      <button class="at-btn del" onclick="adminToast('${s.nm} account suspended','warning')" aria-label="Suspend ${s.nm}">Suspend</button>
+    </div></td>
+  </tr>`).join('')}</tbody>
+  </table></div>
+</div>` + adminShellClose();
+
+function openStaffModal(){
+  document.getElementById('permGrid').innerHTML=PERMS.map((p,i)=>`
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px">
+      <input type="checkbox" id="perm${i}" style="width:16px;height:16px;accent-color:var(--pr)"> ${p}
+    </label>`).join('');
+  document.getElementById('staffModal').classList.add('open');
+  document.getElementById('sfNm').focus();
+}
+function saveStaff(){
+  const nm=document.getElementById('sfNm').value.trim();
+  if(!nm){adminToast('Staff name required','error');return;}
+  adminToast('Staff account created for '+nm+'!');
+  document.getElementById('staffModal').classList.remove('open');
+}
+</script></body></html>

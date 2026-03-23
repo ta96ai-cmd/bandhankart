@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Products — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+<div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<div class="admin-modal" id="prodModal" role="dialog" aria-modal="true" aria-label="Product editor">
+  <div class="am-box">
+    <div class="am-hd">
+      <h2 class="am-title" id="prodModalTitle">Add Product</h2>
+      <button class="am-x" onclick="closeProdModal()" aria-label="Close product editor">✕</button>
+    </div>
+    <div class="am-body">
+      <div class="admin-fg">
+        <div class="form-group admin-full"><label class="form-label" for="pfName">Product Name <span class="req">*</span></label><input class="form-input" id="pfName" placeholder="e.g. Royal Zardozi Rakhi" required></div>
+        <div class="form-group"><label class="form-label" for="pfPrice">Selling Price ₹ <span class="req">*</span></label><input class="form-input" id="pfPrice" type="number" placeholder="349" required></div>
+        <div class="form-group"><label class="form-label" for="pfMRP">MRP ₹ <span class="req">*</span></label><input class="form-input" id="pfMRP" type="number" placeholder="499" required></div>
+        <div class="form-group"><label class="form-label" for="pfCat">Category <span class="req">*</span></label>
+          <select class="form-select" id="pfCat"><option>traditional</option><option>designer</option><option>kids</option><option>silver</option><option>lumba</option><option>combo</option><option>personalised</option></select>
+        </div>
+        <div class="form-group"><label class="form-label" for="pfStock">Stock Qty</label><input class="form-input" id="pfStock" type="number" placeholder="100"></div>
+        <div class="form-group"><label class="form-label" for="pfEmoji">Emoji Icon</label><input class="form-input" id="pfEmoji" placeholder="🎀" maxlength="4"></div>
+        <div class="form-group admin-full"><label class="form-label" for="pfDesc">Description</label><textarea class="form-textarea" id="pfDesc" rows="3" placeholder="Product description…"></textarea></div>
+        <div class="form-group"><label class="form-label" for="pfOrigin">Origin / City</label><input class="form-input" id="pfOrigin" placeholder="Varanasi"></div>
+        <div class="form-group"><label class="form-label" for="pfMaterial">Material</label><input class="form-input" id="pfMaterial" placeholder="Silk & Thread"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn-s" onclick="closeProdModal()" style="flex:1" aria-label="Cancel">Cancel</button>
+        <button class="btn-p" onclick="saveProd()" style="flex:2" aria-label="Save product">💾 Save Product</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../js/data.js"></script>
+<script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('products.html') + `
+<div class="admin-filters">
+  <input class="admin-search" type="search" id="prodSearch" placeholder="Search products…" oninput="renderProds()" aria-label="Search products">
+  <select class="form-select" id="catF" style="min-width:140px;min-height:40px" onchange="renderProds()" aria-label="Filter by category">
+    <option value="">All Categories</option>
+    <option>traditional</option><option>designer</option><option>kids</option>
+    <option>silver</option><option>lumba</option><option>combo</option><option>personalised</option>
+  </select>
+  <button class="btn-p" style="padding:8px 16px;font-size:13px;border-radius:8px;margin-left:auto" onclick="openProdModal()" aria-label="Add new product">+ Add Product</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr"><h2 class="admin-table-title">Products <span id="prodCnt" style="font-size:13px;color:var(--txl);font-weight:600"></span></h2></div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Products list">
+    <thead><tr><th scope="col">ID</th><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">MRP</th><th scope="col">Stock</th><th scope="col">Actions</th></tr></thead>
+    <tbody id="prodsBody"></tbody>
+  </table>
+  </div>
+</div>
+` + adminShellClose();
+
+let localProds = [...BK_PRODUCTS];
+function renderProds(){
+  const q=document.getElementById('prodSearch').value.toLowerCase();
+  const cat=document.getElementById('catF').value;
+  const list=localProds.filter(p=>(!q||p.nm.toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  document.getElementById('prodCnt').textContent='('+list.length+')';
+  document.getElementById('prodsBody').innerHTML=list.map(p=>`
+    <tr>
+      <td>#${p.id}</td>
+      <td><span aria-hidden="true">${p.emo}</span> <strong>${p.nm}</strong></td>
+      <td><span class="badge badge-gray">${p.cat}</span></td>
+      <td><strong>₹${p.price}</strong></td><td style="color:var(--txl)">₹${p.old}</td>
+      <td><span style="color:${p.inStock?'var(--green)':'var(--pr)'}">●</span> ${p.inStock?'In Stock':'Out'}</td>
+      <td><div class="at-actions">
+        <button class="at-btn edit" onclick="openProdModal(${p.id})" aria-label="Edit ${p.nm}">Edit</button>
+        <button class="at-btn del" onclick="delProd(${p.id})" aria-label="Delete ${p.nm}">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+let editId=null;
+function openProdModal(id=null){
+  editId=id;
+  const p=id?localProds.find(x=>x.id===id):null;
+  document.getElementById('prodModalTitle').textContent=id?'Edit Product':'Add Product';
+  document.getElementById('pfName').value=p?.nm||'';
+  document.getElementById('pfPrice').value=p?.price||'';
+  document.getElementById('pfMRP').value=p?.old||'';
+  document.getElementById('pfCat').value=p?.cat||'traditional';
+  document.getElementById('pfEmoji').value=p?.emo||'🎀';
+  document.getElementById('pfDesc').value=p?.ds||'';
+  document.getElementById('pfOrigin').value=p?.origin||'';
+  document.getElementById('pfMaterial').value=p?.material||'';
+  document.getElementById('pfStock').value='100';
+  document.getElementById('prodModal').classList.add('open');
+  document.getElementById('pfName').focus();
+}
+function closeProdModal(){ document.getElementById('prodModal').classList.remove('open'); }
+function saveProd(){
+  const nm=document.getElementById('pfName').value.trim();
+  if(!nm){adminToast('Product name required','error');return;}
+  adminToast(editId?'Product updated!':'Product added!');
+  closeProdModal();
+}
+function delProd(id){ adminConfirm('Delete this product?',()=>{ localProds=localProds.filter(p=>p.id!==id); renderProds(); adminToast('Product deleted'); }); }
+renderProds();
+document.getElementById('prodModal').addEventListener('keydown',e=>{ if(e.key==='Escape') closeProdModal(); });
+</script></body></html>

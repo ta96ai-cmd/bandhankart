@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Categories — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<div class="admin-modal" id="catModal" role="dialog" aria-modal="true" aria-label="Category editor">
+  <div class="am-box"><div class="am-hd"><h2 class="am-title">Add Category</h2><button class="am-x" onclick="document.getElementById('catModal').classList.remove('open')" aria-label="Close">✕</button></div>
+  <div class="am-body">
+    <div class="form-group"><label class="form-label" for="cIco">Emoji Icon</label><input class="form-input" id="cIco" placeholder="🎀" maxlength="4"></div>
+    <div class="form-group"><label class="form-label" for="cNm">Category Name <span class="req">*</span></label><input class="form-input" id="cNm" placeholder="Traditional"></div>
+    <div class="form-group"><label class="form-label" for="cSlug">Slug</label><input class="form-input" id="cSlug" placeholder="traditional"></div>
+    <div class="form-group"><label class="form-label" for="cDesc">Description</label><textarea class="form-textarea" id="cDesc" rows="2" placeholder="Category description…"></textarea></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-s" onclick="document.getElementById('catModal').classList.remove('open')" style="flex:1">Cancel</button>
+      <button class="btn-p" onclick="addCat()" style="flex:2">+ Add Category</button>
+    </div>
+  </div></div>
+</div>
+<script src="../js/data.js"></script><script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('categories.html') + `
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+  <button class="btn-p" style="padding:8px 18px;font-size:13px;border-radius:8px" onclick="document.getElementById('catModal').classList.add('open');document.getElementById('cNm').focus()" aria-label="Add new category">+ Add Category</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-hdr"><h2 class="admin-table-title">Categories</h2></div>
+  <div style="overflow-x:auto">
+  <table class="admin-table" role="table" aria-label="Categories"><thead><tr>
+    <th scope="col">Icon</th><th scope="col">Name</th><th scope="col">Slug</th><th scope="col">Products</th><th scope="col">Actions</th>
+  </tr></thead><tbody id="catBody"></tbody></table>
+  </div>
+</div>` + adminShellClose();
+
+let cats = [...BK_CATEGORIES];
+function renderCats(){
+  document.getElementById('catBody').innerHTML = cats.map((c,i)=>`
+    <tr>
+      <td style="font-size:24px">${c.ico}</td>
+      <td><strong>${c.nm}</strong><br><small style="color:var(--txl)">${c.desc}</small></td>
+      <td><code style="background:var(--bgg);padding:2px 7px;border-radius:4px;font-size:11px">${c.slug}</code></td>
+      <td>${c.count}</td>
+      <td><div class="at-actions">
+        <button class="at-btn edit" onclick="adminToast('Edit category: ${c.nm}')" aria-label="Edit category ${c.nm}">Edit</button>
+        <button class="at-btn del" onclick="delCat(${i})" aria-label="Delete category ${c.nm}">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+function addCat(){
+  const nm=document.getElementById('cNm').value.trim();
+  if(!nm){adminToast('Category name required','error');return;}
+  cats.push({ico:document.getElementById('cIco').value||'📦',nm,slug:document.getElementById('cSlug').value||nm.toLowerCase(),desc:document.getElementById('cDesc').value,count:0});
+  renderCats(); adminToast('Category added!');
+  document.getElementById('catModal').classList.remove('open');
+}
+function delCat(i){ adminConfirm('Delete this category?',()=>{ cats.splice(i,1); renderCats(); adminToast('Category deleted'); }); }
+renderCats();
+</script></body></html>

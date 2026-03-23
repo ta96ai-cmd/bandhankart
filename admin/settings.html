@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Settings — BandhanKart Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="admin.css"></head>
+<body><div id="shellRoot"></div>
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+<script src="admin-shell.js"></script>
+<script>
+document.getElementById('shellRoot').innerHTML = adminShellHTML('settings.html') + `
+<div style="display:flex;gap:0;border-bottom:1.5px solid var(--bd);margin-bottom:24px" role="tablist" aria-label="Settings tabs">
+  <button class="set-tab act" id="st0" onclick="setTab(0)" role="tab" aria-selected="true" aria-controls="stp0">⚙️ General</button>
+  <button class="set-tab" id="st1" onclick="setTab(1)" role="tab" aria-selected="false" aria-controls="stp1">🚚 Shipping</button>
+  <button class="set-tab" id="st2" onclick="setTab(2)" role="tab" aria-selected="false" aria-controls="stp2">💳 Payment</button>
+  <button class="set-tab" id="st3" onclick="setTab(3)" role="tab" aria-selected="false" aria-controls="stp3">🔔 Notifications</button>
+</div>
+<div id="stp0" role="tabpanel" aria-labelledby="st0">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Store Information</h2>
+    <div class="admin-fg">
+      <div class="form-group admin-full"><label class="form-label" for="stNm">Store Name</label><input class="form-input" id="stNm" value="BandhanKart"></div>
+      <div class="form-group admin-full"><label class="form-label" for="stTagline">Tagline</label><input class="form-input" id="stTagline" value="India's Most Loved Rakhi Store 🇮🇳"></div>
+      <div class="form-group"><label class="form-label" for="stEmail">Support Email</label><input class="form-input" id="stEmail" value="hello@bandhankart.in" type="email"></div>
+      <div class="form-group"><label class="form-label" for="stPhone">Support Phone</label><input class="form-input" id="stPhone" value="+91 98765 43210"></div>
+      <div class="form-group admin-full"><label class="form-label" for="stAddress">Business Address</label><textarea class="form-textarea" id="stAddress" rows="2">BandhanKart Pvt Ltd, Andheri East, Mumbai - 400069</textarea></div>
+      <div class="form-group"><label class="form-label" for="stGST">GST Number</label><input class="form-input" id="stGST" value="27AABCU9603R1ZM"></div>
+      <div class="form-group"><label class="form-label" for="stCurr">Currency</label>
+        <select class="form-select" id="stCurr"><option selected>INR (₹)</option><option>USD ($)</option><option>GBP (£)</option></select>
+      </div>
+    </div>
+    <button class="btn-p" onclick="adminToast('Store settings saved!')" aria-label="Save store settings">💾 Save Settings</button>
+  </div>
+</div>
+<div id="stp1" style="display:none" role="tabpanel" aria-labelledby="st1">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Shipping Configuration</h2>
+    <div class="admin-fg">
+      <div class="form-group"><label class="form-label" for="shFree">Free Shipping Threshold ₹</label><input class="form-input" id="shFree" value="499" type="number"></div>
+      <div class="form-group"><label class="form-label" for="shStd">Standard Shipping Fee ₹</label><input class="form-input" id="shStd" value="49" type="number"></div>
+      <div class="form-group"><label class="form-label" for="shExp">Express Shipping Fee ₹</label><input class="form-input" id="shExp" value="99" type="number"></div>
+      <div class="form-group"><label class="form-label" for="shIntl">International Base Fee ₹</label><input class="form-input" id="shIntl" value="599" type="number"></div>
+      <div class="form-group"><label class="form-label" for="shCutoff">Same Day Cutoff Time</label><input class="form-input" id="shCutoff" value="14:00" type="time"></div>
+    </div>
+    <button class="btn-p" onclick="adminToast('Shipping settings saved!')" aria-label="Save shipping settings">💾 Save Shipping</button>
+  </div>
+</div>
+<div id="stp2" style="display:none" role="tabpanel" aria-labelledby="st2">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Payment Methods</h2>
+    ${['UPI (GPay, PhonePe, Paytm)','Debit / Credit Cards','Net Banking','Cash on Delivery (COD)','EMI (3/6/12 months)'].map(m=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+      <span style="font-size:14px;font-weight:700">${m}</span>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <span style="font-size:12px;color:var(--txl)">Enable</span>
+        <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--pr)" aria-label="Enable ${m}">
+      </label>
+    </div>`).join('')}
+    <div class="form-group" style="margin-top:14px"><label class="form-label" for="pgKey">Razorpay API Key</label><input class="form-input" id="pgKey" placeholder="rzp_live_***" type="password"></div>
+    <button class="btn-p" style="margin-top:8px" onclick="adminToast('Payment settings saved!')" aria-label="Save payment settings">💾 Save Payment Settings</button>
+  </div>
+</div>
+<div id="stp3" style="display:none" role="tabpanel" aria-labelledby="st3">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Notification Settings</h2>
+    ${['New order received','Order shipped','Order delivered','New customer signup','Low stock alert','Return request'].map(n=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+      <span style="font-size:14px;font-weight:700">${n}</span>
+      <div style="display:flex;gap:12px">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--txm)">
+          <input type="checkbox" checked style="accent-color:var(--pr)" aria-label="Email notification for ${n}"> Email
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--txm)">
+          <input type="checkbox" style="accent-color:var(--pr)" aria-label="SMS notification for ${n}"> SMS
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--txm)">
+          <input type="checkbox" checked style="accent-color:var(--pr)" aria-label="WhatsApp notification for ${n}"> WhatsApp
+        </label>
+      </div>
+    </div>`).join('')}
+    <button class="btn-p" style="margin-top:14px" onclick="adminToast('Notification settings saved!')" aria-label="Save notification settings">💾 Save Notifications</button>
+  </div>
+</div>
+<style>.set-tab{padding:10px 20px;border:none;background:none;font-size:13px;font-weight:700;color:var(--txm);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;min-height:44px}.set-tab.act,.set-tab:hover{color:var(--pr)}.set-tab.act{border-bottom-color:var(--pr)}</style>
+` + adminShellClose();
+
+function setTab(n){
+  [0,1,2,3].forEach(i=>{
+    document.getElementById('stp'+i).style.display=i===n?'block':'none';
+    const btn=document.getElementById('st'+i);
+    btn.classList.toggle('act',i===n);
+    btn.setAttribute('aria-selected',i===n);
+  });
+  const labels=['General','Shipping','Payment','Notifications'];
+  const el=document.getElementById('a11y-live');
+  if(el){el.textContent='';setTimeout(()=>el.textContent='Settings: '+labels[n],50);}
+}
+</script></body></html>

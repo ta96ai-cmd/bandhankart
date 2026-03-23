@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BandhanKart — India's Most Loved Rakhi Store</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Auth Page Styles */
+body{display:flex;align-items:center;justify-content:center;min-height:100dvh;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 40%,#FFF0E6 0%,#FFE0C8 45%,#FECEB0 100%)}
+
+/* INTRO */
+#introScr{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#FFF0E6 0%,#FFE0C8 45%,#FECEB0 100%);overflow:hidden;padding:20px}
+.intro-brand{font-family:'Playfair Display',serif;font-size:clamp(26px,5.5vw,50px);font-weight:800;letter-spacing:-1px;color:#C8390A;margin-bottom:4px;opacity:0;animation:bRev .9s .3s cubic-bezier(.34,1.56,.64,1) forwards;text-align:center}
+.intro-brand span{color:#1C0A04}
+.intro-sub{font-size:13px;font-weight:700;color:#A05030;letter-spacing:2px;text-transform:uppercase;margin-bottom:44px;opacity:0;animation:bRev .7s .6s ease forwards;text-align:center}
+@keyframes bRev{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.rkh-scene{position:relative;z-index:3;width:min(460px,90vw);height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:44px;cursor:pointer}
+.thr-l,.thr-r{position:absolute;top:50%;height:4px;border-radius:2px}
+.thr-l{left:0;right:calc(50% + 58px);background:linear-gradient(to right,transparent,#D4891A,#C47810);animation:thrL 1.2s .8s cubic-bezier(.25,.46,.45,.94) forwards;opacity:0;transform-origin:left center}
+.thr-r{left:calc(50% + 58px);right:0;background:linear-gradient(to left,transparent,#D4891A,#C47810);animation:thrR 1.2s .8s cubic-bezier(.25,.46,.45,.94) forwards;opacity:0;transform-origin:right center}
+@keyframes thrL{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes thrR{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.thr-knot{position:absolute;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#F5C030,#D4891A);opacity:0;animation:kPop .4s ease forwards}
+.thr-knot:nth-child(1){left:18%;animation-delay:1.6s}.thr-knot:nth-child(2){left:32%;animation-delay:1.7s}
+.thr-knot:nth-child(3){right:32%;animation-delay:1.7s}.thr-knot:nth-child(4){right:18%;animation-delay:1.6s}
+@keyframes kPop{from{opacity:0;transform:translateY(-50%) scale(0)}60%{transform:translateY(-50%) scale(1.4)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.rkh-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0) rotate(-180deg);width:116px;height:116px;display:flex;align-items:center;justify-content:center;animation:rkhApp 1s 1.8s cubic-bezier(.34,1.56,.64,1) forwards;cursor:pointer;z-index:5}
+@keyframes rkhApp{from{transform:translate(-50%,-50%) scale(0) rotate(-180deg);opacity:0}to{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}}
+.rkh-glow{position:absolute;width:136px;height:136px;border-radius:50%;background:radial-gradient(circle,rgba(224,59,31,.18),transparent 65%);animation:glBr 2.5s 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes glBr{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+.rkh-svg{width:108px;height:108px;filter:drop-shadow(0 8px 24px rgba(224,59,31,.35));animation:mSway 3.5s 2.8s ease-in-out infinite}
+@keyframes mSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.03)}}
+.tap-ripple{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:3px solid #E03B1F;transform:translate(-50%,-50%) scale(0);pointer-events:none;opacity:0}
+.tap-ripple.burst{animation:rBurst .7s ease forwards}
+@keyframes rBurst{0%{transform:translate(-50%,-50%) scale(0);opacity:.9}100%{transform:translate(-50%,-50%) scale(13);opacity:0}}
+.rkh-hint{position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#A05030;letter-spacing:1px;white-space:nowrap;opacity:0;animation:hintPop .6s 3s ease forwards,hintBl 1.6s 3.6s ease-in-out infinite}
+@keyframes hintPop{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes hintBl{0%,100%{opacity:.5}50%{opacity:1}}
+#introScr.exit{animation:scrExit .7s ease forwards}
+@keyframes scrExit{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+
+/* SPLASH */
+#splashScr{display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:100dvh;background:linear-gradient(170deg,#FFF5F0 0%,#FFE8DC 50%,#FFDDD0 100%);padding:22px;text-align:center}
+.sp-brand{font-family:'Playfair Display',serif;font-size:clamp(30px,6.5vw,52px);font-weight:800;color:#E03B1F;letter-spacing:-2px;margin-bottom:3px;animation:spDrop .7s cubic-bezier(.34,1.56,.64,1) both}
+.sp-brand span{color:#212121}
+.sp-tag{font-size:14px;font-weight:600;color:#9A5030;letter-spacing:.5px;margin-bottom:24px;animation:spDrop .8s .1s cubic-bezier(.34,1.56,.64,1) both}
+.sp-box{background:#fff;border-radius:13px;padding:13px 24px;margin-bottom:30px;box-shadow:0 4px 20px rgba(224,59,31,.1);animation:spDrop .8s .3s cubic-bezier(.34,1.56,.64,1) both}
+.sp-box p{font-size:13px;font-weight:700;color:#5C2A14;line-height:1.6}
+.sp-box p span{color:#E03B1F}
+.sp-btns{display:flex;flex-direction:column;gap:11px;width:100%;max-width:330px;animation:spDrop .8s .4s cubic-bezier(.34,1.56,.64,1) both}
+.sp-login{background:#E03B1F;color:#fff;border:none;padding:14px;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;min-height:50px}
+.sp-login:hover{background:#B02E12;transform:translateY(-2px)}
+.sp-reg{background:#fff;color:#E03B1F;border:2px solid #E03B1F;padding:12px;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;min-height:50px}
+.sp-reg:hover{background:#E03B1F;color:#fff}
+.sp-guest{background:none;border:none;color:#9A7060;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;padding:3px;transition:color .2s;min-height:36px}
+.sp-guest:hover{color:#E03B1F}
+@keyframes spDrop{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}
+
+/* AUTH CARD */
+#authCard{display:none;width:100%;min-height:100dvh;background:linear-gradient(170deg,#FFF5F0,#FFE8DC);align-items:center;justify-content:center;padding:18px}
+#authCard.active{display:flex}
+.auth-box{background:#fff;border-radius:19px;width:100%;max-width:410px;box-shadow:0 20px 60px rgba(224,59,31,.12);overflow:hidden;max-height:96dvh;overflow-y:auto}
+.auth-top{background:linear-gradient(135deg,#E03B1F,#C02800);padding:22px 26px;text-align:center;position:relative}
+.auth-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:3px}
+.auth-logo span{color:rgba(255,255,255,.7)}
+.auth-top-sub{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+.auth-bk{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.2);border:none;cursor:pointer;width:44px;height:44px;border-radius:50%;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.auth-bk:hover{background:rgba(255,255,255,.35)}
+.auth-body{padding:26px}
+.auth-title{font-size:19px;font-weight:800;color:#212121;margin-bottom:3px}
+.auth-sub{font-size:13px;color:#757575;font-weight:500;margin-bottom:18px}
+.type-toggle{display:flex;gap:7px;margin-bottom:13px}
+.type-btn{flex:1;padding:9px;border:1.5px solid #E0E0E0;border-radius:7px;background:#fff;font-size:13px;font-weight:700;color:#757575;cursor:pointer;transition:all .2s;min-height:44px}
+.type-btn.act{border-color:#E03B1F;background:#FFF5F0;color:#E03B1F}
+.a-inp{width:100%;border:1.5px solid #E0E0E0;border-radius:8px;padding:10px 13px 10px 36px;font-size:14px;font-weight:600;color:#212121;outline:none;transition:border-color .2s;background:#FAFAFA;min-height:44px}
+.a-inp:focus{border-color:#E03B1F;box-shadow:0 0 0 3px rgba(224,59,31,.1);background:#fff}
+.a-inp.err{border-color:#D32F2F}
+.inp-wr{position:relative;display:flex;align-items:center}
+.inp-ico{position:absolute;left:11px;font-size:15px;pointer-events:none}
+.inp-err{font-size:11px;color:#D32F2F;font-weight:700;margin-top:2px;display:none}
+.inp-err.show{display:block}
+.btn-sendotp{width:100%;padding:12px;background:#E03B1F;color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;margin-top:3px;min-height:48px}
+.btn-sendotp:hover{background:#B02E12;transform:translateY(-1px)}
+.btn-verify{width:100%;padding:12px;background:#2E7D32;color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;margin-top:3px;min-height:48px}
+.btn-verify:hover{background:#1B5E20}
+.auth-div{display:flex;align-items:center;gap:9px;margin:12px 0}
+.auth-div::before,.auth-div::after{content:'';flex:1;height:1px;background:#E0E0E0}
+.auth-div span{font-size:12px;font-weight:700;color:#BDBDBD}
+.btn-google{width:100%;padding:11px;border:1.5px solid #E0E0E0;border-radius:9px;background:#fff;font-size:14px;font-weight:800;color:#424242;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;min-height:48px}
+.btn-google:hover{background:#F5F5F5}
+.auth-switch{text-align:center;margin-top:12px;font-size:13px;color:#757575;font-weight:600}
+.auth-switch button{background:none;border:none;color:#E03B1F;font-weight:800;font-size:13px;cursor:pointer;padding:2px 4px}
+.step-dots{display:flex;justify-content:center;gap:7px;margin-bottom:16px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:#E0E0E0;transition:all .3s}
+.step-dot.act{background:#E03B1F;width:20px;border-radius:4px}
+.step-dot.done{background:#2E7D32}
+.auth-ok{text-align:center;padding:14px 0;display:none}
+.auth-ok.show{display:block}
+.ok-ico{font-size:54px;margin-bottom:11px;display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.ok-ttl{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:#212121;margin-bottom:5px}
+.info-msg{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:700;color:#2E7D32;margin-bottom:11px;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+
+<div id="a11y-live" class="sr-only" aria-live="polite" aria-atomic="true" role="status"></div>
+
+<!-- ═══ INTRO SCREEN ═══ -->
+<div id="introScr" role="main" aria-label="BandhanKart intro animation">
+  <p class="intro-brand" aria-label="BandhanKart">Bandhan<span>Kart</span></p>
+  <p class="intro-sub">India's Most Loved Rakhi Store 🇮🇳</p>
+  <div class="rkh-scene" id="rkhScene">
+    <div class="thr-l" aria-hidden="true"></div>
+    <div class="thr-r" aria-hidden="true"></div>
+    <div class="thr-knot" aria-hidden="true"></div>
+    <div class="thr-knot" aria-hidden="true"></div>
+    <div class="thr-knot" aria-hidden="true"></div>
+    <div class="thr-knot" aria-hidden="true"></div>
+    <button class="rkh-center" id="rkhMed" onclick="rakhiClick(event)"
+      aria-label="Tap the Rakhi to enter BandhanKart" style="border:none;background:none">
+      <div class="rkh-glow" aria-hidden="true"></div>
+      <svg class="rkh-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="55" cy="55" r="50" stroke="#D4891A" stroke-width="2" stroke-dasharray="6 3" opacity=".6"/>
+        <circle cx="55" cy="55" r="44" fill="url(#og)" stroke="#E8A020" stroke-width="1.5"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(0 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(45 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(90 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(135 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(180 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(225 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(270 55 55)"/>
+        <ellipse cx="55" cy="20" rx="6" ry="10" fill="url(#pg)" transform="rotate(315 55 55)"/>
+        <circle cx="55" cy="55" r="24" fill="url(#ig)" stroke="#C8390A" stroke-width="2"/>
+        <circle cx="55" cy="55" r="7" fill="url(#cg)"/>
+        <circle cx="55" cy="55" r="3" fill="#fff" opacity=".9"/>
+        <defs>
+          <radialGradient id="og" cx="40%" cy="35%"><stop offset="0%" stop-color="#FDECC8"/><stop offset="100%" stop-color="#F5C030"/></radialGradient>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E03B1F"/><stop offset="100%" stop-color="#C02800"/></linearGradient>
+          <radialGradient id="ig" cx="40%" cy="35%"><stop offset="0%" stop-color="#FF6B3A"/><stop offset="100%" stop-color="#C8390A"/></radialGradient>
+          <radialGradient id="cg" cx="40%" cy="35%"><stop offset="0%" stop-color="#FFD166"/><stop offset="100%" stop-color="#F5A623"/></radialGradient>
+        </defs>
+      </svg>
+      <div class="tap-ripple" id="tapRipple" aria-hidden="true"></div>
+    </button>
+    <p class="rkh-hint" aria-hidden="true">👆 Tap the Rakhi to continue</p>
+  </div>
+</div>
+
+<!-- ═══ SPLASH SCREEN ═══ -->
+<div id="splashScr" role="main" aria-label="BandhanKart welcome screen">
+  <p class="sp-brand">Bandhan<span>Kart</span></p>
+  <p class="sp-tag">India's Most Loved Rakhi Store 🇮🇳</p>
+  <div class="sp-box">
+    <p>✨ <span>200+</span> Handcrafted Rakhis &nbsp;·&nbsp; <span>Same Day</span> Delivery<br>
+    Premium Gift Hampers &nbsp;·&nbsp; Pan-India + <span>150 Countries</span></p>
+  </div>
+  <nav class="sp-btns" aria-label="Authentication options">
+    <button class="sp-login" onclick="showAuth('login')" aria-label="Login to your account">Login to Your Account</button>
+    <button class="sp-reg" onclick="showAuth('register')" aria-label="Create a new account">Create New Account</button>
+    <button class="sp-guest" onclick="enterAsGuest()" aria-label="Browse as guest without logging in">Continue as Guest →</button>
+    <div style="margin-top:8px;padding-top:12px;border-top:1px solid rgba(200,57,10,.15);text-align:center">
+      <a href="admin/login.html" style="font-size:12px;font-weight:700;color:#A05030;opacity:.7">🔐 Admin / Staff Login →</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══ AUTH CARD ═══ -->
+<div id="authCard" aria-label="Authentication">
+  <div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authDialogTitle">
+    <div class="auth-top">
+      <button class="auth-bk" onclick="backToSplash()" aria-label="Back to welcome screen">←</button>
+      <span aria-hidden="true" style="font-size:32px;margin-bottom:6px;display:block">🎀</span>
+      <h1 class="auth-logo" id="authDialogTitle">Bandhan<span>Kart</span></h1>
+      <p class="auth-top-sub" id="authTopSub">Welcome back!</p>
+    </div>
+    <div class="auth-body">
+
+      <!-- LOGIN PANEL -->
+      <section id="loginPanel" aria-label="Login form">
+        <h2 class="auth-title">Login</h2>
+        <p class="auth-sub">Enter your mobile or email to continue</p>
+        <div id="ls1">
+          <div class="type-toggle" role="group" aria-label="Contact type">
+            <button class="type-btn act" id="lMobBtn" onclick="setLType('mob')" aria-pressed="true">📱 Mobile</button>
+            <button class="type-btn" id="lEmBtn" onclick="setLType('email')" aria-pressed="false">📧 Email</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lContactLbl" for="lContact">Mobile Number<span class="req" aria-label="required">*</span></label>
+            <div class="inp-wr">
+              <span class="inp-ico" id="lContactIco" aria-hidden="true">📱</span>
+              <input class="a-inp" type="tel" id="lContact" autocomplete="tel" inputmode="numeric"
+                placeholder="Enter 10-digit mobile number" maxlength="10"
+                aria-required="true" aria-describedby="lContactErr">
+            </div>
+            <div class="inp-err" id="lContactErr" role="alert">Please enter a valid mobile number</div>
+          </div>
+          <button class="btn-sendotp" onclick="sendLOTP()" aria-label="Send one-time password">Send OTP →</button>
+          <div class="auth-div"><span>or</span></div>
+          <button class="btn-google" onclick="googleAuth()" aria-label="Continue with Google authentication">
+            <span aria-hidden="true" style="font-size:17px">🌐</span>Continue with Google
+          </button>
+          <p class="auth-switch">No account? <button onclick="switchReg()" aria-label="Switch to registration form">Register here</button></p>
+        </div>
+        <div id="ls2" style="display:none" aria-label="OTP verification">
+          <div class="info-msg" id="lOTPInfo" role="status" aria-live="polite">✅ OTP sent</div>
+          <div class="form-group">
+            <label class="form-label">Enter OTP</label>
+            <div class="otp-row" role="group" aria-label="6-digit OTP input">
+              <input class="otp-d" maxlength="1" id="lo1" aria-label="OTP digit 1" inputmode="numeric"
+                oninput="bkOtpMove(this,'lo2')" onkeydown="bkOtpBack(event,this,null)">
+              <input class="otp-d" maxlength="1" id="lo2" aria-label="OTP digit 2" inputmode="numeric"
+                oninput="bkOtpMove(this,'lo3')" onkeydown="bkOtpBack(event,this,'lo1')">
+              <input class="otp-d" maxlength="1" id="lo3" aria-label="OTP digit 3" inputmode="numeric"
+                oninput="bkOtpMove(this,'lo4')" onkeydown="bkOtpBack(event,this,'lo2')">
+              <input class="otp-d" maxlength="1" id="lo4" aria-label="OTP digit 4" inputmode="numeric"
+                oninput="bkOtpMove(this,'lo5')" onkeydown="bkOtpBack(event,this,'lo3')">
+              <input class="otp-d" maxlength="1" id="lo5" aria-label="OTP digit 5" inputmode="numeric"
+                oninput="bkOtpMove(this,'lo6')" onkeydown="bkOtpBack(event,this,'lo4')">
+              <input class="otp-d" maxlength="1" id="lo6" aria-label="OTP digit 6" inputmode="numeric"
+                oninput="bkOtpMove(this,null)" onkeydown="bkOtpBack(event,this,'lo5')">
+            </div>
+            <div class="inp-err" id="lOTPErr" role="alert">Incorrect OTP. Please try again.</div>
+          </div>
+          <p class="otp-hint">Demo OTP: <strong>123456</strong></p>
+          <button class="btn-verify" onclick="verifyLOTP()" aria-label="Verify OTP and login">✅ Verify &amp; Login</button>
+          <p class="otp-timer" id="lTimerTxt" aria-live="polite">Resend in 30s</p>
+          <button class="otp-resend" id="lResendBtn" onclick="resendOTP('l')" disabled aria-label="Resend OTP">Resend OTP</button>
+        </div>
+        <div class="auth-ok" id="lOK" role="status" aria-live="polite">
+          <span class="ok-ico" aria-hidden="true">🎉</span>
+          <h2 class="ok-ttl">Welcome Back!</h2>
+          <p style="font-size:13px;color:#757575">Taking you to BandhanKart…</p>
+        </div>
+      </section>
+
+      <!-- REGISTER PANEL -->
+      <section id="regPanel" style="display:none" aria-label="Registration form">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-sub">Join BandhanKart — it's free!</p>
+        <div class="step-dots" role="group" aria-label="Registration progress">
+          <span class="step-dot act" id="rd1" aria-label="Step 1: Details (current)"></span>
+          <span class="step-dot" id="rd2" aria-label="Step 2: Verify OTP"></span>
+          <span class="step-dot" id="rd3" aria-label="Step 3: Done"></span>
+        </div>
+        <div id="rs1">
+          <div class="form-group">
+            <label class="form-label" for="rName">Full Name<span class="req" aria-label="required">*</span></label>
+            <div class="inp-wr">
+              <span class="inp-ico" aria-hidden="true">👤</span>
+              <input class="a-inp" type="text" id="rName" placeholder="Your full name"
+                autocomplete="name" aria-required="true" aria-describedby="rNameErr">
+            </div>
+            <div class="inp-err" id="rNameErr" role="alert">Please enter your name</div>
+          </div>
+          <div class="type-toggle" role="group" aria-label="Contact type">
+            <button class="type-btn act" id="rMobBtn" onclick="setRType('mob')" aria-pressed="true">📱 Mobile</button>
+            <button class="type-btn" id="rEmBtn" onclick="setRType('email')" aria-pressed="false">📧 Email</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="rContactLbl" for="rContact">Mobile Number<span class="req" aria-label="required">*</span></label>
+            <div class="inp-wr">
+              <span class="inp-ico" id="rContactIco" aria-hidden="true">📱</span>
+              <input class="a-inp" type="tel" id="rContact" placeholder="Enter 10-digit mobile number"
+                maxlength="10" autocomplete="tel" inputmode="numeric"
+                aria-required="true" aria-describedby="rContactErr">
+            </div>
+            <div class="inp-err" id="rContactErr" role="alert">Please enter a valid contact</div>
+          </div>
+          <button class="btn-sendotp" onclick="sendROTP()" aria-label="Send OTP for registration">Send OTP →</button>
+          <div class="auth-div"><span>or</span></div>
+          <button class="btn-google" onclick="googleAuth()" aria-label="Sign up with Google">
+            <span aria-hidden="true" style="font-size:17px">🌐</span>Sign up with Google
+          </button>
+          <p class="auth-switch">Have account? <button onclick="switchLogin()" aria-label="Switch to login form">Login here</button></p>
+        </div>
+        <div id="rs2" style="display:none" aria-label="OTP verification">
+          <div class="info-msg" id="rOTPInfo" role="status" aria-live="polite">✅ OTP sent</div>
+          <div class="form-group">
+            <label class="form-label">Enter OTP</label>
+            <div class="otp-row" role="group" aria-label="6-digit OTP input">
+              <input class="otp-d" maxlength="1" id="ro1" aria-label="OTP digit 1" inputmode="numeric"
+                oninput="bkOtpMove(this,'ro2')" onkeydown="bkOtpBack(event,this,null)">
+              <input class="otp-d" maxlength="1" id="ro2" aria-label="OTP digit 2" inputmode="numeric"
+                oninput="bkOtpMove(this,'ro3')" onkeydown="bkOtpBack(event,this,'ro1')">
+              <input class="otp-d" maxlength="1" id="ro3" aria-label="OTP digit 3" inputmode="numeric"
+                oninput="bkOtpMove(this,'ro4')" onkeydown="bkOtpBack(event,this,'ro2')">
+              <input class="otp-d" maxlength="1" id="ro4" aria-label="OTP digit 4" inputmode="numeric"
+                oninput="bkOtpMove(this,'ro5')" onkeydown="bkOtpBack(event,this,'ro3')">
+              <input class="otp-d" maxlength="1" id="ro5" aria-label="OTP digit 5" inputmode="numeric"
+                oninput="bkOtpMove(this,'ro6')" onkeydown="bkOtpBack(event,this,'ro4')">
+              <input class="otp-d" maxlength="1" id="ro6" aria-label="OTP digit 6" inputmode="numeric"
+                oninput="bkOtpMove(this,null)" onkeydown="bkOtpBack(event,this,'ro5')">
+            </div>
+            <div class="inp-err" id="rOTPErr" role="alert">Incorrect OTP. Please try again.</div>
+          </div>
+          <p class="otp-hint">Demo OTP: <strong>123456</strong></p>
+          <button class="btn-verify" onclick="verifyROTP()" aria-label="Verify OTP and create account">✅ Verify OTP</button>
+          <p class="otp-timer" id="rTimerTxt" aria-live="polite">Resend in 30s</p>
+          <button class="otp-resend" id="rResendBtn" onclick="resendOTP('r')" disabled aria-label="Resend OTP">Resend OTP</button>
+        </div>
+        <div id="rs3" style="display:none">
+          <div class="auth-ok show" role="status" aria-live="polite">
+            <span class="ok-ico" aria-hidden="true">🎊</span>
+            <h2 class="ok-ttl">Account Created!</h2>
+            <p style="font-size:13px;color:#757575" id="rOKMsg">Welcome to BandhanKart!</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+let rkhClicked = false, lType = 'mob', rType = 'mob';
+
+/* ── INTRO ── */
+function rakhiClick(e) {
+  if (rkhClicked) return; rkhClicked = true;
+  document.getElementById('tapRipple').classList.add('burst');
+  setTimeout(() => document.getElementById('introScr').classList.add('exit'), 600);
+  setTimeout(() => {
+    document.getElementById('introScr').style.display = 'none';
+    document.getElementById('splashScr').style.display = 'flex';
+    document.querySelector('.sp-login')?.focus();
+    bkAnnounce('Welcome to BandhanKart! Please choose how to continue.');
+  }, 1200);
+}
+// Also keyboard — already a <button> so Enter/Space works natively
+
+/* ── SPLASH ── */
+function showAuth(mode) {
+  document.getElementById('splashScr').style.display = 'none';
+  const card = document.getElementById('authCard');
+  card.classList.add('active');
+  if (mode === 'login') {
+    document.getElementById('loginPanel').style.display = 'block';
+    document.getElementById('regPanel').style.display = 'none';
+    document.getElementById('authTopSub').textContent = 'Welcome back!';
+    document.getElementById('lContact')?.focus();
+  } else {
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('regPanel').style.display = 'block';
+    document.getElementById('authTopSub').textContent = 'Create your account';
+    document.getElementById('rName')?.focus();
+  }
+  bkTrapFocus(document.querySelector('.auth-box'));
+}
+function backToSplash() {
+  bkReleaseFocus(document.querySelector('.auth-box'));
+  document.getElementById('splashScr').style.display = 'flex';
+  document.getElementById('authCard').classList.remove('active');
+  document.querySelector('.sp-login')?.focus();
+}
+function enterAsGuest() { launch('Guest'); }
+function googleAuth() {
+  bkAnnounce('Google auth demo — logging you in…');
+  setTimeout(() => launch('Google User'), 1200);
+}
+
+/* ── LOGIN TYPE ── */
+function setLType(t) {
+  lType = t;
+  ['mob','email'].forEach(x => {
+    const btn = document.getElementById(x === 'mob' ? 'lMobBtn' : 'lEmBtn');
+    btn.classList.toggle('act', x === t);
+    btn.setAttribute('aria-pressed', x === t);
+  });
+  const inp = document.getElementById('lContact');
+  document.getElementById('lContactLbl').firstChild.textContent = t === 'mob' ? 'Mobile Number' : 'Email Address';
+  document.getElementById('lContactIco').textContent = t === 'mob' ? '📱' : '📧';
+  inp.type = t === 'mob' ? 'tel' : 'email';
+  inp.placeholder = t === 'mob' ? 'Enter 10-digit mobile number' : 'Enter your email address';
+  inp.maxLength = t === 'mob' ? 10 : 80;
+  inp.inputMode = t === 'mob' ? 'numeric' : 'email';
+  inp.autocomplete = t === 'mob' ? 'tel' : 'email';
+  inp.focus();
+}
+function setRType(t) {
+  rType = t;
+  ['mob','email'].forEach(x => {
+    const btn = document.getElementById(x === 'mob' ? 'rMobBtn' : 'rEmBtn');
+    btn.classList.toggle('act', x === t);
+    btn.setAttribute('aria-pressed', x === t);
+  });
+  const inp = document.getElementById('rContact');
+  document.getElementById('rContactLbl').firstChild.textContent = t === 'mob' ? 'Mobile Number' : 'Email Address';
+  document.getElementById('rContactIco').textContent = t === 'mob' ? '📱' : '📧';
+  inp.type = t === 'mob' ? 'tel' : 'email';
+  inp.placeholder = t === 'mob' ? 'Enter 10-digit mobile number' : 'Enter your email address';
+  inp.maxLength = t === 'mob' ? 10 : 80;
+  inp.inputMode = t === 'mob' ? 'numeric' : 'email';
+  inp.autocomplete = t === 'mob' ? 'tel' : 'email';
+  inp.focus();
+}
+
+/* ── LOGIN FLOW ── */
+function sendLOTP() {
+  const v = document.getElementById('lContact').value.trim();
+  const ok = lType === 'mob' ? /^\d{10}$/.test(v) : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  document.getElementById('lContact').classList.toggle('err', !ok);
+  document.getElementById('lContactErr').classList.toggle('show', !ok);
+  if (!ok) { document.getElementById('lContact').focus(); bkAnnounce('Please enter a valid ' + (lType==='mob'?'mobile number':'email address')); return; }
+  document.getElementById('ls1').style.display = 'none';
+  document.getElementById('ls2').style.display = 'block';
+  const masked = lType === 'mob' ? '+91 ****' + v.slice(-4) : v.replace(/(.{3}).+(@.+)/, '$1***$2');
+  document.getElementById('lOTPInfo').textContent = '✅ OTP sent to ' + masked;
+  bkOtpClear('lo'); bkOtpTimer('lTimerTxt', 'lResendBtn');
+  bkAnnounce('OTP sent. Please enter the 6-digit code.');
+}
+function verifyLOTP() {
+  const otp = bkOtpValue('lo');
+  if (otp !== '123456') {
+    document.getElementById('lOTPErr').classList.add('show');
+    document.getElementById('lo1').focus();
+    bkAnnounce('Incorrect OTP. Please try again.'); return;
+  }
+  document.getElementById('lOTPErr').classList.remove('show');
+  document.getElementById('ls2').style.display = 'none';
+  document.getElementById('lOK').classList.add('show');
+  const v = document.getElementById('lContact').value.trim();
+  const nm = lType === 'mob' ? 'User' + v.slice(-4) : v.split('@')[0];
+  bkAnnounce('Login successful! Welcome back, ' + nm);
+  setTimeout(() => launch(nm), 1400);
+}
+
+/* ── REGISTER FLOW ── */
+function sendROTP() {
+  const nm = document.getElementById('rName').value.trim();
+  const v  = document.getElementById('rContact').value.trim();
+  let ok = true;
+  if (nm.length < 2) { document.getElementById('rName').classList.add('err'); document.getElementById('rNameErr').classList.add('show'); ok = false; document.getElementById('rName').focus(); }
+  else { document.getElementById('rName').classList.remove('err'); document.getElementById('rNameErr').classList.remove('show'); }
+  const cok = rType === 'mob' ? /^\d{10}$/.test(v) : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  document.getElementById('rContact').classList.toggle('err', !cok);
+  document.getElementById('rContactErr').classList.toggle('show', !cok);
+  if (!cok) ok = false;
+  if (!ok) { bkAnnounce('Please fix the errors in the form.'); return; }
+  document.getElementById('rs1').style.display = 'none';
+  document.getElementById('rs2').style.display = 'block';
+  [1,2,3].forEach(n => {
+    const d = document.getElementById('rd'+n);
+    d.className = 'step-dot' + (n < 2 ? ' done' : n === 2 ? ' act' : '');
+    d.setAttribute('aria-label', `Step ${n}: ${n===2?'Verify OTP (current)':n<2?'Details (done)':'Done'}`);
+  });
+  bkOtpClear('ro'); bkOtpTimer('rTimerTxt', 'rResendBtn');
+  bkAnnounce('OTP sent. Please enter the 6-digit code.');
+}
+function verifyROTP() {
+  const otp = bkOtpValue('ro');
+  if (otp !== '123456') {
+    document.getElementById('rOTPErr').classList.add('show');
+    document.getElementById('ro1').focus();
+    bkAnnounce('Incorrect OTP. Please try again.'); return;
+  }
+  document.getElementById('rOTPErr').classList.remove('show');
+  document.getElementById('rs2').style.display = 'none';
+  document.getElementById('rs3').style.display = 'block';
+  [1,2,3].forEach(n => { document.getElementById('rd'+n).className = 'step-dot done'; document.getElementById('rd'+n).setAttribute('aria-label',`Step ${n}: Done`); });
+  const nm = document.getElementById('rName').value.trim().split(' ')[0];
+  document.getElementById('rOKMsg').textContent = `Welcome, ${nm}! 🎀 Your account is ready.`;
+  bkAnnounce('Account created! Welcome, ' + nm);
+  setTimeout(() => launch(nm), 1600);
+}
+function switchLogin()  { document.getElementById('regPanel').style.display='none'; document.getElementById('loginPanel').style.display='block'; document.getElementById('ls1').style.display='block'; document.getElementById('ls2').style.display='none'; document.getElementById('lOK').classList.remove('show'); document.getElementById('lContact')?.focus(); }
+function switchReg()    { document.getElementById('loginPanel').style.display='none'; document.getElementById('regPanel').style.display='block'; document.getElementById('rs1').style.display='block'; document.getElementById('rs2').style.display='none'; document.getElementById('rs3').style.display='none'; document.getElementById('rName')?.focus(); }
+function resendOTP(w)   { if(w==='l') sendLOTP(); else sendROTP(); }
+
+/* ── LAUNCH ── */
+function launch(name) {
+  BK.login(name, document.getElementById('lContact')?.value || '');
+  window.location.href = 'home.html';
+}
+</script>
+</body>
+</html>

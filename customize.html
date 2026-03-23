@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Personalise Your Rakhi — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cz-wrap{max-width:1000px;margin:0 auto;padding:24px 4%;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cz-form{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:24px}
+.cz-preview{background:linear-gradient(135deg,#FFF0E8,#FFE0C8);border:2px solid #FFD8B8;border-radius:var(--r);padding:28px;position:sticky;top:110px;text-align:center}
+.pv-box{background:#fff;border-radius:16px;padding:28px 20px;box-shadow:0 8px 32px rgba(232,66,10,.1);margin-bottom:20px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #FFD8B8;position:relative}
+.pv-box::before{content:"🎀";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:28px}
+.pv-emo{font-size:80px;margin-bottom:8px;transition:all .3s;display:block}
+.pv-name{font-family:"Playfair Display",serif;font-size:22px;font-weight:800;color:var(--pr);margin-bottom:4px;min-height:28px;transition:all .2s}
+.pv-msg{font-size:12px;color:var(--txm);font-style:italic;max-width:200px;line-height:1.5;min-height:18px;transition:all .2s}
+.pv-thread{width:100%;height:8px;border-radius:4px;margin-top:12px;transition:background .3s}
+.cz-price{font-size:24px;font-weight:900;color:var(--tx);margin-bottom:4px}
+.cz-price span{font-size:14px;color:var(--txl);text-decoration:line-through;margin-left:6px;font-weight:600}
+.cz-section{margin-bottom:20px}
+.cz-section-ttl{font-size:13px;font-weight:800;color:var(--tx);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.base-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.base-opt{background:var(--bgg);border:2px solid var(--bd);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:70px;font-size:10px;font-weight:800;color:var(--txm)}
+.base-opt:hover{border-color:var(--pr)}
+.base-opt.act{border-color:var(--pr);background:#FFF3EE;color:var(--pr)}
+.base-opt .b-emo{font-size:28px}
+.thread-row{display:flex;gap:10px;flex-wrap:wrap}
+.t-swatch{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;position:relative}
+.t-swatch:hover{transform:scale(1.12)}
+.t-swatch.act{border-color:#1A1A1A;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
+.box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.box-opt{border:1.5px solid var(--bd);border-radius:9px;padding:12px;cursor:pointer;transition:all .2s;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+.box-opt:hover{border-color:var(--pr)}
+.box-opt.act{border-color:var(--pr);background:#FFF3EE}
+.box-opt-nm{font-size:13px;font-weight:800}
+.box-opt-p{font-size:11px;color:var(--green);font-weight:700;margin-top:2px}
+@media(max-width:760px){.cz-wrap{grid-template-columns:1fr}.cz-preview{position:static}.base-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a><span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page">Personalise Rakhi</span>
+  </nav>
+  <h1 class="page-title">✏️ Personalise Your Rakhi</h1>
+  <p class="page-subtitle">Create a one-of-a-kind Rakhi gift for your brother</p>
+</div>
+<div class="cz-wrap">
+  <div class="cz-form" role="form" aria-label="Rakhi customisation form">
+
+    <div class="cz-section">
+      <h2 class="cz-section-ttl"><span>1️⃣</span> Choose Base Design</h2>
+      <div class="base-grid" id="baseGrid" role="radiogroup" aria-label="Choose base Rakhi design"></div>
+    </div>
+
+    <div class="cz-section">
+      <h2 class="cz-section-ttl"><span>2️⃣</span> Brother's Name</h2>
+      <input class="form-input" id="czName" maxlength="20" placeholder="e.g. Rahul, Arjun…"
+        aria-label="Enter your brother's name" oninput="updatePreview()">
+    </div>
+
+    <div class="cz-section">
+      <h2 class="cz-section-ttl"><span>3️⃣</span> Personal Message</h2>
+      <textarea class="form-textarea" id="czMsg" rows="3" maxlength="80"
+        placeholder="Happy Raksha Bandhan! You're the best bhaiya 🎀"
+        aria-label="Enter a personal message" oninput="updatePreview()"></textarea>
+      <p class="form-hint"><span id="msgChars">0</span>/80 characters</p>
+    </div>
+
+    <div class="cz-section">
+      <h2 class="cz-section-ttl"><span>4️⃣</span> Thread Colour</h2>
+      <div class="thread-row" id="threadRow" role="radiogroup" aria-label="Choose thread colour"></div>
+      <p id="threadLbl" style="font-size:12px;font-weight:700;color:var(--txm);margin-top:8px"></p>
+    </div>
+
+    <div class="cz-section">
+      <h2 class="cz-section-ttl"><span>5️⃣</span> Gift Box</h2>
+      <div class="box-grid" id="boxGrid" role="radiogroup" aria-label="Choose gift box style"></div>
+    </div>
+
+    <button class="btn-p" onclick="addCzToCart()" style="width:100%;font-size:16px;border-radius:10px;justify-content:center" aria-label="Add personalised Rakhi to cart">
+      🛒 Add to Cart — <span id="czCartPrice">₹449</span>
+    </button>
+    <a href="checkout.html" onclick="addCzToCart()" class="btn-s" style="width:100%;margin-top:10px;justify-content:center;font-size:15px;border-radius:10px;display:flex;align-items:center;text-decoration:none" aria-label="Buy personalised Rakhi now">⚡ Buy Now</a>
+  </div>
+
+  <aside>
+    <div class="cz-preview" role="region" aria-label="Live Rakhi preview" aria-live="polite">
+      <h2 style="font-size:14px;font-weight:800;margin-bottom:16px;color:var(--pr)">✨ Live Preview</h2>
+      <div class="pv-box" aria-label="Rakhi preview">
+        <span class="pv-emo" id="pvEmo" aria-hidden="true">🎀</span>
+        <p class="pv-name" id="pvName">For: Rahul</p>
+        <p class="pv-msg" id="pvMsg">Happy Raksha Bandhan! 🎀</p>
+        <div class="pv-thread" id="pvThread" aria-hidden="true" style="background:linear-gradient(to right,#E8420A,#F0A500)"></div>
+      </div>
+      <div class="cz-price" aria-live="polite" aria-label="Price">
+        <span id="pvPrice">₹449</span>
+        <span>₹649</span>
+      </div>
+      <p style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:14px">🎁 Free premium gift box + card included</p>
+      <div style="background:rgba(255,255,255,.6);border-radius:8px;padding:10px;font-size:11px;color:var(--txm);line-height:1.7;text-align:left" role="note">
+        <strong>Includes:</strong><br>
+        ✅ Custom name print<br>
+        ✅ Personalised gift card<br>
+        ✅ Premium packaging<br>
+        ✅ Same-day delivery option
+      </div>
+    </div>
+  </aside>
+</div>
+</main>
+<div id="footer-root"></div>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('personalised');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+const BASES = [
+  {emo:'🎀',nm:'Silk Thread',price:349},{emo:'🪡',nm:'Sandalwood',price:299},
+  {emo:'💎',nm:'Zardozi',price:499},{emo:'🦚',nm:'Meenakari',price:449},
+  {emo:'🌸',nm:'Floral',price:249},{emo:'🪙',nm:'Silver',price:599},
+];
+const THREADS = [
+  {col:'#E8420A',nm:'Saffron'},  {col:'#F0A500',nm:'Gold'},
+  {col:'#C62828',nm:'Maroon'},   {col:'#1A8A42',nm:'Emerald'},
+  {col:'#1565C0',nm:'Royal Blue'},{col:'#6A1B9A',nm:'Violet'},
+  {col:'#FF8F00',nm:'Amber'},
+];
+const BOXES = [
+  {nm:'Classic Box',price:0,sub:'Included free'},
+  {nm:'Premium Box',price:99,sub:'+₹99 · Ribbon + card'},
+  {nm:'Luxury Box',price:199,sub:'+₹199 · Velvet + bow'},
+  {nm:'Eco Box',price:49,sub:'+₹49 · Seed paper'},
+];
+
+let selBase=0, selThread=0, selBox=0;
+
+document.getElementById('baseGrid').innerHTML = BASES.map((b,i) =>
+  `<div class="base-opt${i===0?' act':''}" onclick="selBaseOpt(${i},this)"
+    role="radio" aria-checked="${i===0}" tabindex="0"
+    onkeydown="if(event.key==='Enter'||event.key===' '){selBaseOpt(${i},this);event.preventDefault()}"
+    aria-label="${b.nm}, ₹${b.price}">
+    <span class="b-emo" aria-hidden="true">${b.emo}</span>
+    <span>${b.nm}</span><span>₹${b.price}</span></div>`).join('');
+
+document.getElementById('threadRow').innerHTML = THREADS.map((t,i) =>
+  `<button class="t-swatch${i===0?' act':''}" style="background:${t.col}"
+    onclick="selThreadOpt(${i},this)" aria-label="${t.nm} thread colour"
+    aria-pressed="${i===0}" title="${t.nm}"></button>`).join('');
+document.getElementById('threadLbl').textContent = THREADS[0].nm;
+
+document.getElementById('boxGrid').innerHTML = BOXES.map((b,i) =>
+  `<div class="box-opt${i===0?' act':''}" onclick="selBoxOpt(${i},this)"
+    role="radio" aria-checked="${i===0}" tabindex="0"
+    onkeydown="if(event.key==='Enter'||event.key===' '){selBoxOpt(${i},this);event.preventDefault()}"
+    aria-label="${b.nm}: ${b.sub}">
+    <p class="box-opt-nm">${b.nm}</p>
+    <p class="box-opt-p">${b.sub}</p></div>`).join('');
+
+function selBaseOpt(i, el) {
+  selBase = i;
+  document.querySelectorAll('.base-opt').forEach(e => { e.classList.remove('act'); e.setAttribute('aria-checked','false'); });
+  el.classList.add('act'); el.setAttribute('aria-checked','true');
+  document.getElementById('pvEmo').textContent = BASES[i].emo;
+  updatePrice(); bkAnnounce('Base design selected: ' + BASES[i].nm);
+}
+function selThreadOpt(i, el) {
+  selThread = i;
+  document.querySelectorAll('.t-swatch').forEach(e => { e.classList.remove('act'); e.setAttribute('aria-pressed','false'); });
+  el.classList.add('act'); el.setAttribute('aria-pressed','true');
+  document.getElementById('pvThread').style.background = 'linear-gradient(to right,' + THREADS[i].col + ',#F0A500)';
+  document.getElementById('threadLbl').textContent = THREADS[i].nm;
+  bkAnnounce('Thread colour selected: ' + THREADS[i].nm);
+}
+function selBoxOpt(i, el) {
+  selBox = i;
+  document.querySelectorAll('.box-opt').forEach(e => { e.classList.remove('act'); e.setAttribute('aria-checked','false'); });
+  el.classList.add('act'); el.setAttribute('aria-checked','true');
+  updatePrice(); bkAnnounce('Gift box selected: ' + BOXES[i].nm);
+}
+function updatePrice() {
+  const total = BASES[selBase].price + BOXES[selBox].price;
+  document.getElementById('pvPrice').textContent = '₹' + total;
+  document.getElementById('czCartPrice').textContent = '₹' + total;
+}
+function updatePreview() {
+  const nm = document.getElementById('czName').value.trim();
+  const msg = document.getElementById('czMsg').value.trim();
+  document.getElementById('pvName').textContent = nm ? 'For: ' + nm : '(Enter brother\'s name)';
+  document.getElementById('pvMsg').textContent = msg || 'Your message will appear here…';
+  const chars = document.getElementById('czMsg').value.length;
+  document.getElementById('msgChars').textContent = chars;
+}
+function addCzToCart() {
+  const nm = document.getElementById('czName').value.trim();
+  const msg = document.getElementById('czMsg').value.trim();
+  const total = BASES[selBase].price + BOXES[selBox].price;
+  BK.state.cart.push({
+    id: 900 + selBase, nm: 'Personalised ' + BASES[selBase].nm + ' Rakhi',
+    emo: BASES[selBase].emo, price: total, old: total + 150, qty: 1,
+    delivery: '2-3 days (custom)', customName: nm, customMsg: msg,
+    threadColor: THREADS[selThread].nm, box: BOXES[selBox].nm
+  });
+  BK.saveCart(); BK.updateBadges();
+  bkToast('🎀 Personalised Rakhi added!', nm ? 'For: ' + nm : '', '🎀');
+  bkAnnounce('Personalised Rakhi added to cart' + (nm ? ' for ' + nm : ''));
+}
+updatePrice();
+</script>
+</body>
+</html>

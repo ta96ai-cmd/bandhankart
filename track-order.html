@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Track Order — BandhanKart</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.track-box{max-width:680px;margin:0 auto;padding:0 4% 40px}
+.search-card{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:24px;margin-bottom:24px}
+.search-row{display:flex;gap:10px}
+.t-inp{flex:1;border:1.5px solid var(--bd);border-radius:9px;padding:12px 16px;font-size:15px;font-weight:700;outline:none;transition:border-color .2s;min-height:50px}
+.t-inp:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(232,66,10,.1)}
+.demo-ids{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.demo-id{font-size:11px;font-weight:800;color:var(--pr);background:#FFF3EE;border:1px solid var(--pr);padding:4px 10px;border-radius:4px;cursor:pointer;min-height:30px;display:flex;align-items:center}
+.demo-id:hover{background:var(--pr);color:#fff}
+.result-card{background:#fff;border:1.5px solid var(--bd);border-radius:var(--r);padding:24px;display:none}
+.result-card.show{display:block}
+.rc-hdr{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+.rc-oid{font-size:16px;font-weight:900;color:var(--tx)}
+.rc-status{font-size:13px;font-weight:800;padding:5px 14px;border-radius:50px}
+.s-delivered{background:#E6F9ED;color:var(--green);border:1.5px solid var(--green)}
+.s-shipped{background:#E3F2FD;color:var(--blue);border:1.5px solid var(--blue)}
+.s-processing{background:#FFF8E1;color:#856404;border:1.5px solid var(--gold)}
+.s-pending{background:var(--bgg);color:var(--txm);border:1.5px solid var(--bd)}
+.rc-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.rc-info-item label{font-size:10px;font-weight:800;color:var(--txl);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px}
+.rc-info-item p{font-size:13px;font-weight:700;color:var(--tx)}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--bd)}
+.tl-step{position:relative;margin-bottom:20px}
+.tl-dot{position:absolute;left:-28px;top:2px;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--bd);background:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;z-index:1}
+.tl-step.done .tl-dot{background:var(--green);border-color:var(--green);color:#fff}
+.tl-step.act .tl-dot{background:var(--pr);border-color:var(--pr);color:#fff;box-shadow:0 0 0 3px rgba(232,66,10,.2)}
+.tl-ttl{font-size:14px;font-weight:800;color:var(--tx)}
+.tl-step:not(.done):not(.act) .tl-ttl{color:var(--txl)}
+.tl-sub{font-size:12px;color:var(--txl);margin-top:1px}
+.tl-time{font-size:11px;font-weight:700;color:var(--txm)}
+.map-preview{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:10px;height:120px;display:flex;align-items:center;justify-content:center;margin-top:20px;font-size:40px;border:1.5px solid #A5D6A7;position:relative}
+.map-preview p{position:absolute;bottom:10px;font-size:12px;font-weight:700;color:var(--green)}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<main id="main-content">
+<div class="page-hdr">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="home.html">Home</a><span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+    <span aria-current="page">Track Order</span>
+  </nav>
+  <h1 class="page-title">📦 Track Your Order</h1>
+  <p class="page-subtitle">Real-time updates on your Rakhi delivery</p>
+</div>
+<div class="track-box">
+  <div class="search-card" role="search" aria-label="Order tracking search">
+    <p style="font-size:13px;font-weight:700;color:var(--txm);margin-bottom:12px">Enter your Order ID or Mobile Number</p>
+    <form onsubmit="trackOrder();return false">
+      <div class="search-row">
+        <label for="trackIn" class="sr-only">Order ID or mobile number</label>
+        <input class="t-inp" id="trackIn" placeholder="e.g. #BK2401 or 9876543210"
+          aria-label="Enter order ID or mobile number" autocomplete="off">
+        <button class="btn-p" type="submit" style="border-radius:9px;padding:12px 22px;white-space:nowrap" aria-label="Track order">Track →</button>
+      </div>
+    </form>
+    <div>
+      <p style="font-size:11px;font-weight:700;color:var(--txl);margin-top:12px;margin-bottom:6px">Demo Order IDs:</p>
+      <div class="demo-ids" role="group" aria-label="Demo order IDs to try">
+        <button class="demo-id" onclick="fillAndTrack('#BK2401')" aria-label="Try demo order BK2401 (Delivered)">#BK2401 — Delivered</button>
+        <button class="demo-id" onclick="fillAndTrack('#BK2402')" aria-label="Try demo order BK2402 (Shipped)">#BK2402 — Shipped</button>
+        <button class="demo-id" onclick="fillAndTrack('#BK2403')" aria-label="Try demo order BK2403 (Processing)">#BK2403 — Processing</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="trackResult" class="result-card" role="region" aria-label="Order tracking result" aria-live="polite"></div>
+</div>
+</main>
+<div id="footer-root"></div>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = bkNavHTML('');
+document.getElementById('footer-root').innerHTML = bkFooterHTML();
+
+const DEMO_ORDERS = {
+  '#BK2401': { status:'delivered', statusLbl:'Delivered', statusCls:'s-delivered',
+    product:'Royal Zardozi Rakhi', emo:'🎀', qty:1, amount:'₹349',
+    name:'Priya Sharma', address:'Andheri West, Mumbai - 400053',
+    date:'Aug 5, 2025', delivery:'Aug 6, 2025 (Same Day)',
+    steps: [
+      {ttl:'Order Placed',sub:'Aug 5 · 11:24 AM',done:true},
+      {ttl:'Payment Confirmed',sub:'Aug 5 · 11:25 AM',done:true},
+      {ttl:'Being Packed',sub:'Aug 5 · 12:10 PM',done:true},
+      {ttl:'Out for Delivery',sub:'Aug 5 · 5:30 PM',done:true},
+      {ttl:'Delivered',sub:'Aug 5 · 7:14 PM · Signed by: Priya S.',done:true,act:true},
+    ]},
+  '#BK2402': { status:'shipped', statusLbl:'Out for Delivery', statusCls:'s-shipped',
+    product:'Festival Grand Hamper', emo:'🎁', qty:1, amount:'₹999',
+    name:'Anjali Mehta', address:'Koramangala, Bengaluru - 560034',
+    date:'Aug 7, 2025', delivery:'Today by 8 PM',
+    steps: [
+      {ttl:'Order Placed',sub:'Aug 7 · 9:10 AM',done:true},
+      {ttl:'Payment Confirmed',sub:'Aug 7 · 9:11 AM',done:true},
+      {ttl:'Being Packed',sub:'Aug 7 · 10:30 AM',done:true},
+      {ttl:'Out for Delivery',sub:'Aug 7 · 2:15 PM · Driver: Raju K.',done:false,act:true},
+      {ttl:'Delivered',sub:'Expected by 8 PM today',done:false},
+    ]},
+  '#BK2403': { status:'processing', statusLbl:'Processing', statusCls:'s-processing',
+    product:'925 Sterling Silver Rakhi', emo:'🪙', qty:2, amount:'₹1798',
+    name:'Kavita Joshi', address:'Sector 18, Noida - 201301',
+    date:'Aug 8, 2025', delivery:'Aug 9, 2025',
+    steps: [
+      {ttl:'Order Placed',sub:'Aug 8 · 3:45 PM',done:true},
+      {ttl:'Payment Confirmed',sub:'Aug 8 · 3:46 PM',done:true},
+      {ttl:'Being Packed',sub:'In progress…',done:false,act:true},
+      {ttl:'Out for Delivery',sub:'Scheduled for Aug 9',done:false},
+      {ttl:'Delivered',sub:'Expected Aug 9, 2025',done:false},
+    ]},
+};
+
+function fillAndTrack(id) {
+  document.getElementById('trackIn').value = id;
+  trackOrder();
+}
+function trackOrder() {
+  const v = document.getElementById('trackIn').value.trim().toUpperCase();
+  const key = v.startsWith('#') ? v : '#' + v;
+  const order = DEMO_ORDERS[key];
+  const el = document.getElementById('trackResult');
+  if (!order) {
+    el.innerHTML = `<div class="empty-state" style="padding:40px 20px">
+      <div class="empty-ico">🔍</div>
+      <h2 class="empty-title">Order Not Found</h2>
+      <p class="empty-sub">No order found for <strong>${v}</strong>.<br>Try one of the demo IDs below the search box.</p>
+    </div>`;
+    el.classList.add('show');
+    bkAnnounce('Order not found for ' + v);
+    return;
+  }
+  const mapEl = order.status === 'shipped'
+    ? `<div class="map-preview" role="img" aria-label="Delivery map showing package in transit">
+        <span aria-hidden="true">🗺️</span><p>Package is on the way! 🚚</p></div>` : '';
+  el.innerHTML = `
+    <div class="rc-hdr">
+      <div>
+        <p class="rc-oid" aria-label="Order ID: ${key}">Order ${key}</p>
+        <p style="font-size:13px;color:var(--txl);margin-top:2px">${order.date}</p>
+      </div>
+      <span class="rc-status ${order.statusCls}" aria-label="Status: ${order.statusLbl}">${order.statusLbl}</span>
+    </div>
+    <div class="rc-info" role="list" aria-label="Order information">
+      <div class="rc-info-item" role="listitem"><label>Product</label><p>${order.emo} ${order.product}</p></div>
+      <div class="rc-info-item" role="listitem"><label>Qty &amp; Amount</label><p>${order.qty} × ${order.amount}</p></div>
+      <div class="rc-info-item" role="listitem"><label>Recipient</label><p>${order.name}</p></div>
+      <div class="rc-info-item" role="listitem"><label>Address</label><p>${order.address}</p></div>
+      <div class="rc-info-item" role="listitem"><label>Delivery Date</label><p>${order.delivery}</p></div>
+    </div>
+    <h3 style="font-size:14px;font-weight:800;margin-bottom:14px">Delivery Progress</h3>
+    <div class="timeline" role="list" aria-label="Order status timeline">
+      ${order.steps.map(s => `<div class="tl-step${s.done?' done':''}${s.act?' act':''}" role="listitem"
+        aria-label="${s.ttl}: ${s.sub}${s.act?' (current step)':''}">
+        <div class="tl-dot" aria-hidden="true">${s.done?'✓':'○'}</div>
+        <p class="tl-ttl">${s.ttl}</p>
+        <p class="tl-sub">${s.sub}</p>
+      </div>`).join('')}
+    </div>
+    ${mapEl}
+  `;
+  el.classList.add('show');
+  bkAnnounce('Order ' + key + ' status: ' + order.statusLbl);
+}
+
+// Auto-fill from URL
+const urlId = new URLSearchParams(location.search).get('id');
+if (urlId) fillAndTrack(urlId);
+</script>
+</body>
+</html>
