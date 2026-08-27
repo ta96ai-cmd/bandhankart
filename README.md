@@ -42,9 +42,9 @@ bandhankart/
 **Admin Panel** (`/admin`):
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@bandhankart.in | admin@123 |
-| Manager | manager@bandhankart.in | staff@123 |
-| Orders | orders@bandhankart.in | staff@123 |
+| Admin | admin@bandhankart.in | ******** |
+| Manager | manager@bandhankart.in | ******** |
+| Orders | orders@bandhankart.in | ******** |
 
 ## 🚀 Deploy
 
